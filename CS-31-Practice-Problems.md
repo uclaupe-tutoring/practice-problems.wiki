@@ -241,41 +241,6 @@ int *getMax(int *arr, int size) {
 
 ---
 
-### Right rotation
-
-*Contributed by Bradley Zhu.*
-
-Given an array, the size of said array, and an integer `k` greater than zero, rotate the array right `k` times.  For example, if the array is `[0, 1, 2, 3, 4, 5]` and `k = 2`, then return `[4, 5, 0, 1, 2, 3]`, or if `k = 4`, return `[2, 3, 4, 5, 0, 1]`.
-
-
-#### Solution
-
-An easy way to solve this is to first store the last `k` values into a temporary array to ensure we don’t lose their values.  After doing so, we can loop starting from the end and directly modify the values in the array to be what they are supposed to be (the value stored in an index `k` less that its own index).  At the end, we can copy the saved values into the beginning of the array.
-
-This solution is also available through [codepad](https://code.hackerearth.com/8b0d30Z).
-
-```cpp
-void rotate_right (int arr[], int size, int k) {
-  k = k % size;
-  int *temp_arr = new int[k];
-  for (int i = size - k; i < size; i++) {
-    temp_arr[i - (size - k)] = arr[i];
-  }
-
-  for (int i = size - 1; i >= k; i--) {
-    arr[i] = arr[i - k];
-  }
-
-  for (int i = 0; i < k; i++) {
-    arr[i] = temp_arr[i];
-  }
-
-  delete[] temp_arr;
-}
-```
-
----
-
 ### Code tracing 3
 
 *Contributed by Cameron Ito.*
@@ -879,42 +844,6 @@ void two2One_col(int twoD[][20], int oneD[], int numRows, int numCols) {
 ```
 
 This solution is also available through [codepad](https://code.hackerearth.com/dd2d43J).
-
----
-
-### Banking on it
-
-*Contributed by Mahir Eusufzai.*
-
-Implement a class `BankAccount`. This class will have the following member variables and functions:
-
-- `int m_current_balance`, private member variable that represents the amount currently present in the bank account. 
-- `BankAccount(int initial_deposit)`, a constructor that takes one parameter, `initial_deposit`, and assigns it to the `m_current_balance` variable.
-- `withdraw(int request)`, a public function that takes in one parameter, `request`, and updates the `m_current_balance`. Returns the updated amount in the bank account.
-- `deposit(int request)`, a public function that takes in one parameter, `request`, and updates the `m_current_balance`. Returns the updated amount in the bank account.
-
-#### Solution
-
-This solution is also available through [codepad](https://code.hackerearth.com/0ecdd3Z).
-
-```cpp
-class BankAccount {
-private: 
-  int m_current_balance;
-public:
-  BankAccount(int initial_deposit) {
-    m_current_balance = initial_deposit;
-  }
-  int withdraw(int request) {
-    m_current_balance -= request;
-    return m_current_balance;
-  }
-  int deposit(int request) {
-    m_current_balance += request;
-    return m_current_balance;
-  }
-};
-```
 
 ---
 
