@@ -183,7 +183,7 @@ Now to the interesting stuff. The important point to realize is that the separat
 
 We are now ready to translate this into C++. Each chain of recursive calls will eventually terminate when the list attempts to access the last element’s next pointer (which is `NULL`). When all nodes have been processed, the head of the list is returned.
 
-The solution is also available through [codepad](https://code.hackerearth.com/f963abX?key=f3045195352f253e8db112b89a996f18).
+The solution is also available through [codepad](https://code.hackerearth.com/f963abX).
 
 ```cpp
 ListNode* mergeSortedLists(ListNode* l1, ListNode* l2) { 
@@ -226,7 +226,7 @@ Hint: Consider stacking up the braces.
 Our solution is based on the observation that in order to be balanced, for every open bracket, you must have a closing bracket. Furthermore, if you see a closing bracket, the nearest open bracket must be of the same type. 
 The way we would implement it is as follows: If we see an open bracket, push it onto the stack, else, it’s a close bracket, so we check the top to see whether it is an open bracket of the same type. If it is, continue; else, return false. By the time you’ve gone through the entire string, if the stack were balanced, the stack would be empty.
 
-The solution is also available on [codepad](https://code.hackerearth.com/358f8cM?key=0517d477bebfe0ac3909cb9d199d8e2b).
+The solution is also available on [codepad](https://code.hackerearth.com/358f8cM).
 
 ```cpp
 #include <stack>
@@ -668,7 +668,7 @@ int count_complete_outfits(const vector<Clothes*>& vec) {
 #### Solution
 This problem can be implemented in two different ways: can either specialize the `Shirt` and `Pants` constructors OR have a pure virtual function that returns a different string for each `Shirt` and `Pants`. The first method is probably simpler.
 
-This solution is also available through [codepad](https://code.hackerearth.com/e33695t?key=cea328937bdf89adca7f7c2cbec2265b).
+This solution is also available through [codepad](https://code.hackerearth.com/e33695t).
 
 ```cpp
 class Clothes {
@@ -1428,7 +1428,7 @@ struct Node {
 
 #### Solution
 
-This solution is also available through [codepad](https://code.hackerearth.com/2000bdi?key=ed3480af7200ac7090e07c63142d8a6e).
+This solution is also available through [codepad](https://code.hackerearth.com/2000bdi).
 
 ```cpp
 Node* findLCA(Node* root, int n1, int n2) {
