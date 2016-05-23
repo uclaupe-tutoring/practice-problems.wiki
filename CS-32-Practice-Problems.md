@@ -1,5 +1,3 @@
-## CS 32 Practice Problems
-
 ### Balanced Tree
 
 *Contributed by Abdulaziz Siddiqi*.
