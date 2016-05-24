@@ -270,15 +270,15 @@ The output can be described as a staircase made up of asterisks. The staircase h
 This solution is also available through [codepad](https://code.hackerearth.com/552836y).
 
 ```
-*
-**
-***
-****
-*****
-******
-*******
-********
-*********
+         *
+        **
+       ***
+      ****
+     *****
+    ******
+   *******
+  ********
+ *********
 **********
 ```
 
@@ -1004,7 +1004,7 @@ void strcpy(char *str1, char *str2) {
   while (true) {
     str2[ctr] = str1[ctr];
       if (str1[ctr] == 0)
-        Break;
+        break;
       ctr++;
   }
 }
