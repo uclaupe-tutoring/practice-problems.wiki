@@ -226,7 +226,7 @@ This solution is also available through [codepad](https://code.hackerearth.com/e
 
 ```cpp
 int *getMax(int *arr, int size) {
-  if (arr == nullptr)
+  if (size == 0)
     return nullptr;
 
   int *max = &arr[0];
