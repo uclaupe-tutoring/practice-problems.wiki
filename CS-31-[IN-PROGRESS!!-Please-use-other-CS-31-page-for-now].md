@@ -2116,3 +2116,937 @@ int main() {
 ```
 
 ---
+
+### Find the missing number in the array!
+
+*Contributed by Sahil Gandhi*.
+
+You are given an array of size 999 with the numbers 1-1000 in unsorted order. There are NO duplicates in this 
+array. Your task is to find the one missing number in this array. Challenge: Can you do this without a 
+secondary array? 
+
+
+#### Solution
+
+```cpp
+
+int missingNumber(int size, int arr[]) {
+    int expectedSum = (size)*(size+1)/2;
+    int totalSum = 0;
+    for (int i = 0; i < size; i++) {
+         totalSum += arr[i];
+    }
+    return expectedSum - totalSum;
+}
+```
+
+---
+
+### Not Enough Class?
+
+*Contributed by Yaacov Tarko*.
+
+Create a struct Student that stores the student's name as a string as the student's grade as an integer. Create a class Course that stores a string containing the course name (ex: ""CS 31"") and an array of Students. Course can have additional member variables as needed.  Course name should be specified as an argument to the Course constructor, and should never change. Students should be added individually by a member function of Course, addStudent, that takes user input with cin and cout and returns 0 if it succeeds. A class can have up to 128 students, and if it has more than addStudent should return 1, output an error message, and not add the student.  Now, write a function printStudents() that prints the names of students to the console in the order of their grades, from highest to lowest. 
+
+```cpp
+//
+//  main.cpp
+//  UPE CS31 problem
+//
+//  Created by Yaacov Tarko on 11/3/16.
+//  Copyright © 2016 Yaacov Tarko. All rights reserved.
+//
+
+#include <iostream>
+#include <string>
+
+
+struct Student{
+    std::string name;
+    int grade;
+};
+
+class Course{
+ public:
+    // Don't worry about the 'explicit' keyword
+    // I'm only using it in order to conform to Google's style guide
+    // Your solution would be correct without it
+    explicit Course(std::string course_name);
+    int addStudent();
+    int printStudents();
+
+ private:
+    std::string course_name;
+    Student* students[128];
+    int num_students;
+};
+
+Course::Course(std::string course_name) {
+    this-> course_name = course_name;
+    this-> num_students = 0;
+}
+
+int Course::addStudent() {
+    // if there are too many students, don't add more
+    if (num_students >= 128) {
+        std::cout <<
+        ""The course is already full. Please try to enroll next quarter"";
+        return 1;
+    }
+
+    std::string student_name;
+    int student_grade;
+
+    std::cout << ""Please enter the student's name:"";
+    std::cin >> student_name;
+
+    std::cout << ""Please enter the student's grade"";
+    std::cin >> student_grade;
+
+    // make sure you use the new keyword to create this object!
+    Student* new_student = new Student;
+
+    new_student->name = student_name;
+    new_student->grade = student_grade;
+
+    students[num_students] = new_student;
+    num_students++;
+
+    return 0;
+}
+/*
+ There are lots of ways you could implement this function.
+ This one is very inefficient but it's easy to write quickly on an exam. 
+ It iterates through the whole array and sorts it (using an algorithm called selection sort), 
+ and then iterates through the sorted array and prints it with cout.
+ */
+
+int Course::printStudents() {
+    // the location of the highest score in the unsorted part of the list.
+    int maximum = 0;
+    for (int i = 0; i < num_students-1; i++) {
+        //  start by assuming the first unsorted student has the highest score
+        maximum = i;
+        for (int j = i; j < num_students; j++) {
+            if (students[j]->grade > students[maximum]->grade) {
+                maximum = j;
+            }
+        }
+        // swap the highest scoring student with the next unsorted one
+        Student *swap = students[maximum];
+        students[maximum] = students[i];
+        students[i]= swap;
+    }
+    // print the students' names and grades
+    for (int i = 0; i < num_students; i++) {
+        std::cout << students[i]->name << "" "" << students[i]->grade << ""\n"";
+    }
+    return 0;
+}
+
+
+
+// This is a tester. You wouldn't need to write it on the exam.
+// I used it to make sure my code works properly.
+int main(int argc, const char * argv[]) {
+    Course CS31(""CS31"");
+    for (int i = 0; i < 10; i++) {
+        CS31.addStudent();
+    }
+    CS31.printStudents();
+    return 0;
+}
+
+
+
+```
+
+---
+
+### Sum of Primes
+
+*Kyle Liang*.
+
+Consider a number n. Find the sum of all prime numbers less than or equal to n.
+
+#### Example
+
+sumOfPrimes(2) = 2;
+sumOfPrimes(5) = 10;
+sumOfPrimes(12) = 28;
+
+#### Solution
+
+2 for loops. One to iterate numbers i to n, one to check if that number i is prime.
+There is an optimization for one for loop (see if you can find it).
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+int sumOfPrimes(int x) {
+    bool isPrime = true;
+    int total = 0;
+    for (int i = 2; i <= x; i++) {  // check all numbers up to n
+        // check if number i is prime
+        isPrime = true;
+        for (int j = 2; j < i; j++) {
+            if (i % j == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        if (isPrime) {
+            total += i;
+        }
+    }
+    return total;
+}
+
+int main() {
+    cout << sumOfPrimes(12) << endl;
+}
+```
+
+---
+
+### Counting Inversions
+
+*Contributed by Vincent Cheng*.
+
+Write a function `countInversions` that takes in as parameters an array of numbers and the size of that array. This function should return the number of inversions in the array, or in other words, the number of times that, for two elements of different indexes, the element of greater index has a lesser value than the element of lesser index.
+
+#### Examples
+
+```
+Array: 1, 3, 2
+Size: 3
+Inversions: 1
+
+Array: 2, 3, 1, 5, 4
+Size: 5
+Inversions: 3
+```
+
+#### Solution
+
+When two element have an inversion, that means that `a[i]` < `a[j]` when `i` > `j` for some array `a`. So it suffices to check for this condition for every element in the array; this can be accomplished with an outer loop through the elements of the array and an inner loop through the elements after the outer loop's element.
+
+```cpp
+int countInversions(int* numArr, int size) {
+  int totalInversions = 0;
+  for (int x = 0; x < size; x++) {
+    for (int y = x + 1; y < size; y++) {
+      if (numArr[y] < numArr[x]) {
+        totalInversions++;
+      }
+    }
+  }
+  return totalInversions;
+}
+```
+
+---
+### Give me the change!
+
+*Contributed by Jiaming Zheng*.
+
+Write a function `changeMachine(int cents)` which, given an amount of money in cents, it will tell you how many coin of each type (quarter, dime, nickel or penny). 
+
+` void changeMachine(int cents){
+	
+
+
+
+}`
+
+
+#### Example
+
+	`changeMachine(78) prints ""3 quarter(s) 3 penny(s)"" `
+	`changeMachine(15) prints ""1 dime(s) 1 nickel(s)"" `
+
+
+
+#### Solution
+
+If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
+
+```cpp
+#include <iostream>
+using namespace std;
+void changeMachine(int cents) {
+    int quarters = 0, dimes = 0, nickels = 0, pennies = 0;
+    while (cents > 0) {
+        if (cents >= 25) {
+            cents -= 25;
+            quarters++;
+        } else if (cents >= 10) {
+            cents -= 10; 
+            dimes++;
+        } else if (cents >= 5) {
+            cents -= 5; 
+            nickels++;
+        } else {
+            cents -= 1; 
+            pennies++;
+        }
+    }
+    if (quarters > 0)
+        cout << quarters << "" quarter(s) "";
+    if (dimes > 0)
+        cout << dimes << "" dime(s) "";
+    if (nickels > 0)
+        cout << nickels << "" nickel(s) "";
+    if (pennies > 0)
+        cout << pennies << "" cent(s) "";
+}
+int main() {
+}
+```
+
+---
+
+### Code Tracing
+
+*Contributed by Luke Moore*.
+
+
+#### What does the following code output?
+
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+  int numbers[9];
+  int * p;
+  p = numbers;
+  *p = 1;
+  *(p+3) = 2;
+  p++;
+  *p = 3;
+  p = &numbers[5];
+  *(p--) = 4;
+  p = p + 4;
+  *p = 5;
+  *(--p) = 6;
+  p = numbers + 2;
+  *(p++) = 7;
+  *(++p) = 8;
+  numbers[6] = 9;
+
+  for (int n = 0; n < 9; n++) {
+    cout << numbers[n] << endl;
+  }
+
+  return 0;
+}
+
+```
+
+
+####  Solution
+      1
+      3
+      7
+      2
+      8
+      4
+      9
+      6
+      5
+
+---
+
+### Pointer Practice
+
+*Contributed by Shannon Tom*.
+
+Does this program successfully compile? If so, what is the output? 
+If not, explain why. Assume all necessary headers are included.
+
+```cpp
+
+void add(int x, int y) {
+    x += y;
+}
+
+int main() {
+  int arr[5] = {5, 1, 7, 2, 9};
+  int a;
+  int *p, *b;
+  a = arr[1];
+  p = arr + a;
+  b = p;
+  a++;
+  b++;
+  *b = 3;
+
+  cout << *(p+a) << endl;
+  cout << *arr << endl;
+
+  add(*(p+a), *arr);
+
+  cout << *(p+a) << endl;
+  cout << *arr << endl;
+  cout << a << *p << *b << endl;
+}
+
+
+```
+
+#### Solution
+Correct Output: 
+2
+5
+2
+5
+213
+
+For the correct output, trace through the code as follows:
+
+```cpp
+void add(int x, int y) {                       
+                      // x = 2, y = 5
+  x += y;             // x = 2 + 5 = 7
+}
+
+int main() {
+  int arr[5] = {5, 1, 7, 2, 9};
+  int a;
+  int *p, *b;
+  a = arr[1];         // a = 1
+  p = arr + a;        // p = &arr[1]. p points to arr[1]
+  b = p;              // b points to arr[1]
+  a++;                // a = 2. Add one to a
+  b++;                // b = &arr[2]. b points to arr[2]
+  *b = 3;             // the int of arr[2] is now 3 
+
+  cout << *(p+a) << endl;         // *arr[3] = 2
+  cout << *arr << endl;           // *arr = 5
+
+  add(*(p+a), *arr);              // Arguments are passed by value.
+                                  // original values are not altered
+
+  cout << *(p+a) << endl;         // *arr[3] = 2 (same as previous values)
+  cout << *arr << endl;           // *arr = 5 (same as previous values)
+  cout << a << *p << *b << endl;  // a = 2, *p = 1, *b = 3
+}
+```
+
+
+
+---
+
+### Convert Integer to Array of Digits
+
+*Contributed by James Mullen*.
+
+Given a positive integer, write a method convert_to_digit_array that returns an array of 10 integers. Each value in the array should correspond to the count of that digit in the given integer.
+
+#### Example
+
+1 -> [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+1357924680 -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+4844 -> [0, 0, 0, 0, 3, 0, 0, 0, 1, 0]
+
+#### Solution
+
+
+```cpp
+int[] convert_to_digit_array(int i) {
+  int[10] digits;
+  for (int j = 0; j < 10; j++) {
+    digits[j] = 0;
+  } 
+
+  while (i > 0) {
+    int digit = i % 10;
+    digits[digit]++;
+    i = i/10;
+  }
+  return digits;
+}
+
+```
+
+---
+
+### Create a new Identity Matrix
+
+*Contributed by Yuhuang Chen*.
+
+Create a dynamically allocated n x n identity matrix (a two dimensional array
+with n rows and n columns). Initialize the elements on the main diagonal to 1,
+and others to 0.
+Parameters: a int type to indicate matrix size
+Return type: a double pointer of int type
+
+#### Example
+
+If n = 2, the matrix should look like
+10
+01
+
+If n = 3, the matrix should look like
+100
+010
+001
+
+```cpp
+/*
+Create a dynamically allocated n x n identity matrix (a two dimensional array with n rows and n columns). Initialize the elements on the main diagonal to 1, and others to 0.
+*/
+
+int** creat_identity_matrix(int n) {
+  int** ret;
+  ret = new int* [n];
+  for (int i = 0; i < n; i++)
+    ret[i] = new int[n];
+  for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+      if (i == j)
+        ret[i][j] = 1;
+      else
+        ret[i][j] = 0;
+    }
+  }
+  return ret;
+}
+
+```
+
+---
+
+### Palindromic Number
+
+*Jun Kai Ong*.
+
+Write a function isPalindromicNum that returns whether a given positive integer is a palindromic number sequence. 
+(A palindromic number sequence is a number that reads the same backwards as forwards.)  
+
+#### Example 1
+int n = 123; 
+cout << isPalindromicNum(n); // outputs false
+
+#### Example 2
+int n = 1;
+cout << isPalindromicNum(n); // outputs true; 
+
+#### Example 3
+int n = 1221;
+cout << isPalindromicNum(n); // outputs true; 
+
+
+#### Solution
+```cpp
+bool isPalindromicNum(int num) {
+    int n = num; 
+    int backwards = 0;
+    while (n != 0) {
+     backwards += n % 10;
+     n /= 10;
+     if (n == 0)
+       break;
+     backwards *= 10;}
+    if (backwards != num)
+      return false;
+    else
+      return true;
+}
+```
+
+---
+
+### Vigenèrian Vexations
+
+*Contributed by Eric Kong*.
+
+#### Background
+
+Suppose you're writing a message to your secret lover. Suppose, in fact, that its contents are so mind-bogglingly embarrassing (if not incriminating) that dire consequences threaten to befall you both were it to fall into the wrong hands. It would be wise, therefore, to conceal the message in such a way that only your paramour could read it. Hence the basic motivation for the wondrous field of *encryption*, the secure transmission of confidential information to entrusted recipients only. From forbidden lovers to government agents, resistance operatives, and beyond, encryption makes the world go 'round.
+
+More abstractly, we concern ourselves with the following problem. Given a raw specimen of text, or *plaintext*, to be encrypted, and an encryption *key*, we wish to produce an encrypted text, or *ciphertext*. (The converse problem, deducing a plaintext from a ciphertext given a key, is called, funnily enough, *decryption*.) A mechanism for performing encryption or decryption is called a *cipher*. One simple example of a cipher is the *Caesar cipher*: given a plaintext and a number *x* from 0 to 25, shift every letter in the plaintext by *x* places in the alphabet.
+
+Naturally, some ciphers are stronger than others. In fact, cryptanalysts concern themselves wih the problem of *breaking* ciphers, or extracting the plaintext from the ciphertext without a key. The Caesar cipher is, alas, easily broken. So is its cousin the *substitution cipher* (replace every instance of a letter with another letter), stymied by simple letter frequency analysis. Hence these are seldom used in contemporary private correspondence.
+
+The *Vigenère cipher* is a simple yet relatively strong cipher, considered nigh unbreakable for three centuries. Perhaps it is best illustrated through example. Suppose we have the plaintext `ILOVEYOUSMALLBERG`. Let's encrypt it with the key `CAREY` in the following manner. First, we extend the key by repetition to the length of the plaintext:
+
+```
+ILOVEYOUSMALLBERG
+CAREYCAREYCAREYCA
+```
+
+Now let's establish an alphanumeric correspondence: `A` corresponds to `0`, `B` to `1`, and so on and so forth, and `Z` to `25`. Consider the first character of the plaintext, `I`, and that of the key, `C`. `I` corresponds to `8`, and `C` to `2`. We add the numbers (modulo 26) to obtain `10`, which corresponds to `K`. Thus the first letter of the ciphertext is `K`. We proceed similarly for every letter in the plaintext. The full ciphertext thus produced by the operation is `KLFZCAOLWKCLCFCTG`, as below:
+
+```
+ILOVEYOUSMALLBERG
+CAREYCAREYCAREYCA
+-----------------
+KLFZCAOLWKCLCFCTG
+```
+
+#### Problem
+
+Implement a function `vigenere` which takes two string arguments, `plaintext` and `key`, and applies the Vigenère cipher to obtain a ciphertext, which it should return as an uppercase string. Because we are nice, you may assume that `plaintext` and `key` consist solely of uppercase letters `'A'-'Z'`, that `key` is nonempty, and that you are working in ASCII. *Friendly hint*: In ASCII, the characters `'A'` through `'Z'` occur contiguously and in order.
+
+We graciously provide you a function prototype for `vigenere` below.
+
+`string vigenere(string plaintext, string key);`
+
+#### Example
+
+The function call `vigenere(""ILOVEYOUSMALLBERG"", ""CAREY"")` shall return the string `""KLFZCAOLWKCLCFCTG""`, as per the above example.
+
+#### Solution
+
+In our solution, we iterate through the plaintext letter by letter. A few items of note:
+* To simulate the key being repeated as long as is necessary, we apply the modulus operator `%` to the counter `i` so that it cycles within the key's length.
+* We establish the aforementioned alphanumeric correspondence by subtracting `'A'` from the relevant character. Recall that characters are essentially integers, and in character arithmetic, `'A' - 'A' = 0`, `'B' - 'A' = 1`, and so on and so forth, and `'Z' - 'A' = 25`. (Note that this only works in nice encoding scheme like ASCII, where `'A'-'Z'` are contiguous. Things would go awry, for example, if we worked with that curious dinosaur of an encoding protocol, EBCDIC.)
+* Similarly, to reconstruct the character in the ciphertext, `cipherChar`, we add an integer from `0` to `25` back to `'A'`.
+* It's necessary to apply the `% 26` operation, as the addition may overflow `25`.
+* The cleverer of you problem-solvers may observe that the contents of the for-loop can be compressed into one line. We believe that in well-written code, readability trumps compactness, and accordingly we separate our steps in the calculation.
+
+```cpp
+#include <string>
+using namespace std;
+
+string vigenere(string plaintext, string key) {
+    string ciphertext;
+
+    for (size_t i = 0; i < plaintext.length(); i++) {
+        char plainChar = plaintext[i];
+        char keyChar = key[i % key.length()];
+
+        char cipherChar = 'A' + (((plainChar - 'A') + (keyChar - 'A')) % 26);
+        ciphertext += cipherChar;
+    }
+
+    return ciphertext;
+}
+```
+
+---
+
+### Fill in the blank to complete the function with given requirement
+
+*Contributed by Yujing Fan*.
+
+Below is a code segment for the class Student, fill in the blank of function`Student (int ID, int grade, string name, Student* nextStudent); getgrade(); get_nextGrade(); updateGrade(int score);`!
+
+
+#### Solution
+
+If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
+
+```cpp
+// write the code for the blank function
+
+#include<stdio.h>
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Student {
+ public:
+  Student() {
+    Student_ID = 0;
+    Student_grade = 0;
+    Student_name = """";
+    next_Student = nullptr;
+  }
+  Student(int ID, int grade, string name, Student* nextStudent);
+  int getID() {
+    return Student_ID;
+  }/*return the ID of current student*/
+  int getgrade() {
+    return Student_grade;
+  }/*return the grade of current student*/
+  string getname() {
+    return Student_name;
+  }/*return the name of current student*/
+  Student* getNextstudent() {
+    return next_Student;
+  }/*return the pointer that points to the next student*/
+  int updateGrade(int score) {
+    Student_grade = score;
+  }  // update the current grade with new score
+  int get_nextGrade() {
+    return next_Student->getgrade();
+  }  // return the grade of next student
+  
+ private:
+  int Student_ID;
+  int Student_grade;
+  string Student_name;
+  Student* next_Student;
+};
+Student::Student(int ID, int grade, string name, Student* nextStudent) {
+  Student_ID = ID;
+  Student_grade = grade;
+  Student_name = name;
+  next_Student = nextStudent;
+}
+
+```
+
+---
+
+### Finding Program Errors
+
+*Contributed by Miranda Ku*.
+
+The following code is supposed to print the numbers from 0 to 5, as follows:
+0
+1
+2
+3
+4
+5
+
+However, it does not. Identify the problems in the code below. You need not make actual fixes (the code is too flawed).
+You should be able to identify two major problems.
+
+(Note that this code is unreasonably convoluted. The problem is simply meant to help you identify code problems, so just roll with it.)
+
+```cpp
+#include <iostream>
+#include <stdlib.h>
+#include <time.h>
+
+int* badFunc() {
+  int x, y[6];
+  x = 0;
+  for (; x < 6; x++) {
+    y[x] = x;
+  }
+  
+  int *copy = y;
+  for (; x < 5; x++) {
+    std::cout << *copy << std::endl;
+    copy++;
+  }
+  return copy;
+}
+
+void trample() {
+    unsigned int seed = time(NULL);
+    int x[100000];
+    for (int i = 0; i < 100000; i++)
+      x[i] = rand_r(&seed);
+}
+
+int main() {
+    int* ret = badFunc();
+    trample();
+    std::cout << *ret << std::endl;
+}
+
+```
+
+#### Solution
+
+The first problem is that the second loop is never being entered because x's value is 6. Thus it will never be less than 5 and the printing loop is never entered.
+Secondly, the function returns a local address which is then freed for the computer to be able to reuse, which the function trample() aids with.
+Thus printing this address is erroneous. Fixing this problem with this current code structure seems to be a useless exercise, as there are simply much better ways
+to write a program that does the same thing, so don't worry about it.
+---
+
+### Palindromic Number
+
+*Jun Kai Ong*.
+
+Write a function isPalindromicNum that returns whether a given positive integer is a palindromic number sequence. 
+(A palindromic number sequence is a number that reads the same backwards as forwards.)  
+
+#### Example 1
+int n = 123; 
+cout << isPalindromicNum(n); // outputs false
+
+#### Example 2
+int n = 1;
+cout << isPalindromicNum(n); // outputs true; 
+
+#### Example 3
+int n = 1221;
+cout << isPalindromicNum(n); // outputs true; 
+
+
+#### Solution
+```cpp
+bool isPalindromicNum(int num) {
+    int n = num; 
+    int backwards = 0;
+    while (n != 0) {
+     backwards += n % 10;
+     n /= 10;
+     if (n == 0)
+       break;
+     backwards *= 10;}
+    if (backwards != num)
+      return false;
+    else
+      return true;
+}
+```
+
+---
+
+### Alpha To Sum
+
+*Contributed by Tyler Lindberg*.
+
+Given an array of characters, return the sum of their indices in the alphabet.
+The indexing will begin from 0, so a = 0, b = 1, c = 2, ..., z = 25.
+Both uppercase and lowercase letters should be mapped to the same index.
+If there are any non-alphabetical characters in the array, return -1.
+
+Given Code:
+`#include <iostream>
+
+int alphaSum(int a[], int size);`
+
+#### Example
+
+Input : a, d, f, b
+Answer: 0 + 3 + 5 + 1 = 9
+Output: 9
+
+#### Solution
+
+```cpp
+int alphaSum(int a[], int size) {
+    int sum = 0;
+    
+    // Store int value of a, since we want to count up from there
+    int aIndex = static_cast<int>('a');
+    
+    for (int i = 0; i < size; i++) {
+        // Check if a[i] is a letter
+        if (!isalpha(a[i]))
+            return -1;
+        
+        // Add on the ASCII value of the current char minus the ASCII value of 'a'
+        // This results in 'a' having an index of zero and 'z' having an index of 25
+        // Note that a[i] is converted to lower case using tolower first
+        sum += static_cast<int>(tolower(a[i])) - aIndex;
+    }
+    
+    return sum;
+}
+
+```
+
+---
+
+### Code Tracing with Arrays, Pointers and Functions
+
+*Contributed by Ayush Rath*.
+
+Trace through ```main()``` and determine the output
+
+```cpp
+#include <iostream>
+
+using namespace std;
+
+void convolve(int* a, int* b, int* c, int na, int nb, int nc) {
+  int tmp[7];
+  for (int* i = a; i < a + na; i++) {
+    int index = i - a;
+    tmp[na - index - 1] = *i;
+  }
+
+  for (int i = 0; i < nc; i++) {
+    int k = i;
+    int val = 0;
+    for (int j = 0; j < nb; j++) {
+      if (k >= 0 && k < na) {
+        val += (a[k] * b[j]);
+      }
+      k--;
+      c[i] = val;
+    }
+  }
+}
+
+int main() {
+  int a[7] = { 0, 0, 0, 1, 1, 1, 1 };
+  int b[7] = { 0, 0, 0, 8, 4, 2, 1 };
+  int c[13];
+
+  convolve(a, b, c, 7, 7, 13);
+
+  for (int i = 0; i < 13; i++) {
+    cout << c[i];
+
+    if (i % 2 == 0) {
+      cout << endl;
+    } else {
+      cout << "" "";
+    }
+  }
+  return 0;
+}
+```
+
+#### Solution
+
+In ```convolve()``` the first for loop reverses ```a``` and stores it in ```tmp```.
+The second for loop determines what values are stored in ```c```. Run through a few iterations to determine what is happening.
+
+First iteration:
+The first element of ```b``` is multiplied by the last element of ```a```, the result is stored in ```c[0]```
+
+Second Iteration:
+The first two elements of ```b``` are multiplied by the last two elements of ```a```, the sum of the products is stored in c[0].
+
+Take note of the pattern and extrapolate:
+
+1:
+```
+      *******
+*******
+```
+
+2:
+```
+    *******
+*******
+```
+
+3
+```
+    *******
+*******
+```
+
+...
+
+
+13:
+```
+*******
+      *******
+```
+
+When the contents of ```c``` are printed, there is a line break after every even indexed element, note that arrays in C++ start with an index of 0.
+
+
+So the solution is:
+
+
+```
+0
+0 0
+0 0
+0 8
+12 14
+15 7
+3 1
+```
+
+---
