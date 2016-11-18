@@ -1363,7 +1363,7 @@ Contributed by: Matt Fabius
 Create a program that checks the strength of a user entered password. If the password contains a letter, a digit, and a special character and is longer than 8 characters, it is considered strong.
 Bonus: Take in a username and verifying that the password doesn't contain the username as well.
 
-#### Example of a good password: MargaretThatcheris110%sexy
+#### Example of a good password: MargaretThatcheris110%cool
 
 #### Solution
 
