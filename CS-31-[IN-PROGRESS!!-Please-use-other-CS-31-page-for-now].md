@@ -904,7 +904,7 @@ Output:
 
 Consider the following code: 
 
-``cpp
+```cpp
 #include <string>
 
 using namespace std;
@@ -932,7 +932,7 @@ class Person {
     int m_age;
     Person m_bestie;
 }
-``
+```
 
 a. Does this code compile? If not, change the code so that it does compile.
 
@@ -976,7 +976,7 @@ class Person {
     int m_age; 
     Person* m_bestie; 
 };
-``
+```
 List of errors in the problem code: 
     1. Missing semicolons at the end of the class declaration. 
     2. Since Name has no default constructor, we must have m_name defined in a initializer list. 
@@ -1318,7 +1318,7 @@ int romanToInt(string s) {
     }
 ```
 
-—
+---
 
 ### Array Ordering.
 
@@ -1582,7 +1582,7 @@ int main() {
     cout << x;
 }
 
-``
+```
 A - 5
 
 B - Address of ‘x’
