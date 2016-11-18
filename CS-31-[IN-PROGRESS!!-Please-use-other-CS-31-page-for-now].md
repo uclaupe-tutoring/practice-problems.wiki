@@ -786,37 +786,6 @@ int countDups(int ** arr, int height, int width) {
 
 *Contributed by Yi Peng*
 
-Your problem description. Remember to wrap in-line code in `ticks`!
-
-#### Example
-
-rotate(""abcde"",1) returns ""eabcd"".
-rotate(""abcde"",2) returns ""deabc"".
-rotate(""abcde"",3) returns ""cdeab"".
-
-#### Solution
-
-```cpp
-#include <iostream>
-using namespace std;
-
-string rotate(string s, int k) {
-if (k < 0 || s.empty()) {
-     return s;
-}
-int toRotate = k % s.size();
-return s.substr(s.size() - toRotate) + s.substr(0, s.size() - toRotate);
-}
-```
-
----
-
-### rotate string s to the right k times
-
-*Contributed by Yi Peng*
-
-Your problem description. Remember to wrap in-line code in `ticks`!
-
 #### Example
 
 rotate(""abcde"",1) returns ""eabcd"".
@@ -946,8 +915,6 @@ c. Does Person need a non-default destructor to avoid memory leaks?
 					      
 
 #### Solution
-
-If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
 
 a. Here is the full code that is required to have it compile. Of course there are a couple different ways you can write it. 
 
@@ -1604,29 +1571,18 @@ A function can return reference, hence it can appear on the left hand side of th
 
 *Brendon Daugherty*.
 
-Your problem description. Remember to wrap in-line code in `ticks`!
+
+Without creating any local variables, and only iterating over the array once, write a function `is_alternation` that has the following signature, taking two `char*` pointers as parameters and returning a `Boolean` value. The function `is_alternation` should return true if and only if the given c-string alternates between two characters. Iterate through the c-string using only pointers, without using array index access syntax ie `[ ]`.
+
+`bool is_alternation(char *startOfWord, char* endOfWord);`
+
+You may assume that all c-strings end in the null byte `/0`, and that `startOfWord` and `endOfWord` do in fact exist, and also point to the same string of interest.
 
 #### Example
 
-Example inputs and outputs, if helpful. If you don't have this, remove this section.
-
-#### Solution
-
-If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
-
-```cpp
-/*
-CS31 Practice Solution
-Brendon Daugherty
-
-Without creating any local variables, and only iterating over the array once, write a function is_alternation that has the following signature, taking two char* pointers as parameters and returning a Boolean value. The function is_alternation should return true if and only if the given c-string alternates between two characters. Iterate through the c-string using only pointers, without using array index access syntax ie [ ].
-
-bool is_alternation(char *startOfWord, char* endOfWord);
-
-You may assume that all c-strings end in the null byte ‘/0’, and that startOfWord and endOfWord do in fact exist, and also point to the same string of interest.
 
 The following code should output the string “All Good Fam”, without any errors.
-
+```cpp
 int main()
 {
     char h [6]  = ""H"";
@@ -1642,10 +1598,10 @@ int main()
     
     std::cout << ""All Good Fam"" << std::endl;
 }
+```
+#### Solution
 
- */
-
-
+```cpp
 bool is_alternation(char *startOfWord, char* endOfWord) {
   // This protects against null pointers
   if ( !startOfWord || !endOfWord )
@@ -2354,12 +2310,14 @@ int countInversions(int* numArr, int size) {
 
 Write a function `changeMachine(int cents)` which, given an amount of money in cents, it will tell you how many coin of each type (quarter, dime, nickel or penny). 
 
-` void changeMachine(int cents){
+```cpp
+void changeMachine(int cents){
 	
 
 
 
-}`
+}
+```
 
 
 #### Example
@@ -2370,8 +2328,6 @@ Write a function `changeMachine(int cents)` which, given an amount of money in c
 
 
 #### Solution
-
-If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
 
 ```cpp
 #include <iostream>
@@ -2740,8 +2696,6 @@ Below is a code segment for the class Student, fill in the blank of function`Stu
 
 #### Solution
 
-If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
-
 ```cpp
 // write the code for the blank function
 
@@ -2851,8 +2805,7 @@ int main() {
 
 The first problem is that the second loop is never being entered because x's value is 6. Thus it will never be less than 5 and the printing loop is never entered.
 Secondly, the function returns a local address which is then freed for the computer to be able to reuse, which the function trample() aids with.
-Thus printing this address is erroneous. Fixing this problem with this current code structure seems to be a useless exercise, as there are simply much better ways
-to write a program that does the same thing, so don't worry about it.
+Thus printing this address is erroneous. Fixing this problem with this current code structure seems to be a useless exercise, as there are simply much better ways to write a program that does the same thing, so don't worry about it.
 ---
 
 ### Palindromic Number
@@ -3050,3 +3003,160 @@ So the solution is:
 ```
 
 ---
+
+### Reverse words in strng
+
+*Contributed by Ginny Wang*.
+
+Given an input string, reverse the string word by word (separated by space).
+
+#### Example
+
+input: "the brown fox"
+
+output: "eht nworb xof"
+
+#### Solution
+
+```cpp
+#include <string>
+#include <algorithm>
+using namespace std;
+
+
+// you can also implement your own reverse function
+
+string reverseWords(string s) {
+        string str = "";
+        int l = s.size();
+        if (!l)
+        return;
+        reverse(s.begin(), s.end());
+        int index = 0;
+        for (int i = 0; i < l; i++) {
+            if (s[i] != ' ') {
+                if (index != 0) 
+                   s[index++] = ' ';
+                int j = i;
+                for (j = i; j < l && s[j] != ' '; j++) {
+                    s[index] = s[j];
+                    index++;
+                }
+                reverse(s.begin()+index-(j-i), s.begin()+index);
+                i = j;
+            }
+        }
+        s.erase(s.begin()+index, s.end());
+        return s;
+    }
+
+```
+
+---
+
+### Encrypting a String (string manipulation)
+
+*Contributed by Kaitlyn Cason*.
+
+One simple way to encrypt text is to write all of the even-index (starting at 0)
+characters, followed by all of the odd index characters, ignoring punctuation and
+whitespace. For example, we might encode "I love CS133" as "IoeS3lvC13". Write a
+method called encrypt that takes a String as a parameter and returns a new String object
+that represents the result of encrypting the parameter String. Complete the method
+signature and the body of the method below::
+
+#### Example
+
+Input: "I love CS31"
+Output: "IoeS3lvC13"
+
+Input: ""
+Output: ""
+
+Input: "look!at!this!encryption!"
+Output: "loatiecytookthsnrpin"
+
+#### Solution
+
+```cpp
+#include <iostream>
+#include <stdio.h>
+using namespace std;
+
+string encrypt(string source) {
+    // Initialize strings for odds and evens
+    string odds = "";
+    string evens = "";
+
+    // Since we index at 0, isEvens starts off TRUE
+    bool isEvens = true;
+
+    for (int i = 0; i < source.length(); i++) {
+        char c = source[i];
+        // Ignore whitespace and punctuation
+        if (isalpha(c) || isdigit(c)) { 
+            if (isEvens) {
+                evens += c;
+            } else {
+                odds += c;
+            }
+            // Keep track of index (odd/even)
+            isEvens = !isEvens;
+        }
+    }
+    return evens + odds;
+}
+```
+
+---
+
+### Compress strings
+
+*Contributed by Jerry Liu*.
+
+Given a string, write a function that returns a compressed string. Assume an empty string returns empty string.
+You are allowed to use the built-in `to_string` function.
+
+#### Example
+
+Given `"aaaaabbbc"`, the function should return `"5a4b1c"`.
+Given `"1"`, the function should return `"11"`.
+
+#### Solution
+
+The only tricky part is the line right before `return result`, which includes the last set of characters and corresponding count. The code inside the for loop does not take care of the last set of characters. During an exam, make sure you go through your code with some input!
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+string compress(const string& s) {
+    if (s.empty())
+        return s;
+    string result;
+    char prev = s[0];
+    int count = 1;
+    for (int i = 1; i < s.size(); i++) {
+        if (prev == s[i]) {
+            count++;
+        } else {
+            result += to_string(count) + prev;
+            prev = s[i];
+            count = 1;
+        }
+    }
+    result += to_string(count) + prev;
+    return result;
+}
+
+int main() {
+    string s = "aaaaabbbc";
+    cout << compress(s) << endl;
+    s = "c";
+    cout << compress(s) << endl;
+}
+```
+
+---
+
