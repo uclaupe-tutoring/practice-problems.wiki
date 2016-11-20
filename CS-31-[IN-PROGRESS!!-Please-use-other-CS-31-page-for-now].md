@@ -3160,3 +3160,88 @@ int main() {
 
 ---
 
+### Move Zeroes
+
+*Contributed by Regan Hsu*.
+
+Given an array nums, write a function to move all 0's to the end of it while maintaining the relative order of the non-zero elements.
+
+#### Example
+
+For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums should be [1, 3, 12, 0, 0]
+
+#### Solution
+
+
+```cpp
+
+#include <iostream>
+#include <vector>
+#include <algorithm>    
+using namespace std;
+
+void moveZeroes(vector<int> nums) {
+    int j = 0, i = 0;
+    for (; i < nums.size(); i++, j++) {
+        if (nums[i] == 0) {
+           while (i < nums.size()-1 && nums[i] == 0) {
+               i++;
+           }
+        }
+        nums[j] = nums[i];
+    }
+    while (j < i) {
+        nums[j] = 0;
+        j++;
+    }
+}
+```
+
+---
+
+### Add Strings as Integers
+
+*Contributed by Changfei Shi*.
+
+Given two non-negative numbers num1 and num2 represented as strings, return the sum of num1 and num2.
+
+Note:
+    1. Both num1 and num2 contains only digits 0-9.
+    2. Both num1 and num2 do not contain any leading zero.
+    You cannot use the function atoi or otherwise directly convert string to integer or vice versa. 
+
+#### Solution
+
+
+```cpp
+string addStrings(string num1, string num2) {
+    int i = 0;
+    int carry = 0;
+    string sum = """";
+    while (i &lt; num1.size() || i &lt; num2.size()) {
+        int a, b;
+        // Convert both of the values to their integer representations
+        if (i &lt; num1.size())
+            a = (num1[num1.size() - 1 - i]) - '0';
+        else
+            a = 0;
+        if (i &lt; num2.size())
+            b = (num2[num2.size() - 1 - i]) - '0';
+        else
+            b = 0;
+        // Check for the sum of the two values + the carry value
+        sum = static_cast<char>((a + b + carry) % 10 + '0') + sum;
+        if ((a + b + carry) &gt;= 10)
+            carry = 1;
+        else
+            carry = 0;
+        i++;
+    }
+    if (carry == 1) {
+        sum = '1' + sum;
+    }
+    return sum;
+}
+```
+
+---
