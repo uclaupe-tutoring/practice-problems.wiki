@@ -1171,6 +1171,7 @@ int countDups(int ** arr, int height, int width) {
 *Contributed by Yi Peng*.
 
 Using the already defined NoisyClass, what will the following functions print out?
+```cpp
 #include <iostream>
 using namespace std;
 
@@ -1215,6 +1216,7 @@ int main() {
     SoMeta* dynamicYo = new SoMeta();
     delete dynamicYo;
 }
+```
 
 
 
@@ -1227,9 +1229,10 @@ int main() {
 [D] Destructor
 [D] Destructor
 [D] Destructor
-```
+
 
 ---
+### Invert Binary Tree
 
 *Contributed by Bowei Wang*.
 
@@ -2734,26 +2737,26 @@ otherwise. Assume that an empty binary tree is symmetric. Try to solve this recu
 
 #### Example
 
-1
-/ \
-2   2
-/ \ / \
-3  4 4  3
+    1
+    / \
+    2   2
+    / \ / \
+    3  4 4  3
 
 true
 
-1
-/ \
-2   2
-/ \ / \
-3  4 3  4
+    1
+    / \
+    2   2
+    / \ / \
+    3  4 3  4
 false
 
-1
-/ \
-2   2
-\   \
-3    3
+    1
+    / \
+    2   2
+    \   \
+    3    3
 false
 
 #### Solution
