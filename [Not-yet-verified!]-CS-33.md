@@ -1,13 +1,10 @@
-
-
-
 ### Add two numbers without using regular operators like +, -, *, /, ++, --.
 
 *Contributed by Sahil Gandhi*.
 
 You are given two numbers that are passed into a function. Find the sum of these two numbers WITHOUT using 
 operators like ++, +, --, -, *, /, and of that type. The ONLY valid options are &, |, <<, >>, and !. You may 
-use loops or recursion, whichever you are more comfortable with.
+use looks or recursion, whicever you are more comfortable with.
 
 #### Solution
 
@@ -1265,13 +1262,11 @@ What decimal number does the 4 byte floating point binary number: 00111111011100
 
 #### Solution
 
-number is 15/8
-
 (-1)^S*M*(2)^E
 
 Floating point numbers are encoded as S Exp Frac
 S = 0 so the number is positive
-
+```
 Bias = 127
 Exp = Bias + E = 126
 E = -1
@@ -1279,4 +1274,53 @@ E = -1
 M = 1 + 1/2 + 1/4 + 1/8 = 15/8
 
 number = (-1)^0 * (15/8) * (1/2) = 15/16
+```
+
+---
+
+### Number of set bits in an unsigned integer
+
+*Contributed by Gopi Suresh*.
+
+Write a function numSetBits that, given an unsigned integer, returns the number of set bits (1's) in that integer.
+
+#### Example
+
+The 32-bit integer 11 has binary representation `00000000000000000000000000001011` so the function call `numSetBits(11u)` should return `3`.
+
+#### Solution
+
+```cpp
+int numSetBits(unsigned int num) {
+    int count = 0;
+    
+    while (num >0) {
+        count += num%2;
+        num/=2;
+    }
+    return count;
+}
+```
+
+---
+### IEEE-754 Floating Point Convetion
+
+*Contributed by Jerry Liu*.
+
+The IEEE-754 standards require floating point to have two special values: Inf and NaN. However, your professor thinks that the program should trap instead of continuing calculation when values are `Inf` or `NaN`. Do you agree with your professor or not? Why?
+
+
+#### Solution
+
+This is an open-ended, Eggertisque question. The default behavior of this standard: when we encounter values of `Inf` and `NaN`, we continue.
+* Pros
+
+		1. Only a part of the program that are infected by `Inf` and `NaN` will be affected. For example, if we have a weather forecast website, we don't want the whole website to crash when only a small town has data with `Inf` or `NaN`.
+		2. It gives programmer the choice to whether continue the program or to throw an exception. The caller can decide what to do when it sees a floating point special value.
+
+* Cons
+
+		1. Harder to notice bugs. In numeric applications, `Inf` and `NaN` should never happen. If the program don't trap right away, developers may never notice incorrect calculations / values. In the weather forecast website's case, if there is only a small county's data incorrect, people outside that county may never notice the anomaly of that county's data.
+		2. Harder to locate bugs. it might take ages for the developer to find out where exactly this value is produced. They may have to go through a lot of functions and watch a lot of variables to locate the bug. They can throw exceptions when they encounter special values if they want, but the implementation is also tedious.
+
 ---
