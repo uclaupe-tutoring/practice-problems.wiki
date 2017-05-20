@@ -7,7 +7,7 @@
 
 You are given two numbers that are passed into a function. Find the sum of these two numbers WITHOUT using 
 operators like ++, +, --, -, *, /, and of that type. The ONLY valid options are &, |, <<, >>, and !. You may 
-use looks or recursion, whicever you are more comfortable with.
+use loops or recursion, whichever you are more comfortable with.
 
 #### Solution
 
