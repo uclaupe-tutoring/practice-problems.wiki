@@ -3540,7 +3540,7 @@ Given a binary search tree with numbers already input form a sorted linked list.
 #### Example
 
 Given the implementation of the Tree and List nodes:
-
+```cpp
 struct TreeNode {
     int val;
     TreeNode* leftChild;
@@ -3560,6 +3560,7 @@ struct ListNode {
         next = nullptr;
     }
 };
+```
 
 #### Solution
 
