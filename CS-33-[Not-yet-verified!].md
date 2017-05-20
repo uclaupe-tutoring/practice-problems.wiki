@@ -272,21 +272,6 @@ int bitCount (unsigned int n) {
 
 ---
 
-danielnorman@g.ucla.edu
-[UPE Tutoring] Practice Problems (Fall '16) (Responses)
-[UPE Tutoring] Practice Problems (Fall '16) (Responses)
- 
-Comments Share
-FileEditViewInsertFormatDataToolsFormAdd-onsHelpAll changes saved in Drive
-     $%  123  Arial  
-10
-     
- 
-  
- 
-                       
-
-
 ### Data Structure Alignment
 
 *Contributed by Shannon Tom*.
@@ -314,11 +299,6 @@ The main difference between switching from IA32 to x86-64 in this problem is tha
 
 ---
 
-To enable screen reader support, press shortcut ⌘+Option+Z. To learn about keyboard shortcuts, press shortcut ⌘slash.
- 
- 
-
-
 ### Data Structure Alignment
 
 *Contributed by Shannon Tom*.
@@ -345,12 +325,6 @@ In x86-64, `array` would consume 400 bytes.
 The main difference between switching from IA32 to x86-64 in this problem is that pointers are 8 bytes long instead of 4 bytes long. Up to the integer x, everything should be the same. Since pointers are 8 bytes long, they must be aligned to start at a+24 and end at a+40. There is no need for further alignment of the entire data structure because 40 is a multiple of 8, the largest alignment of the data types. Overall `array` would consume 40 * 10 = 400 bytes. 
 
 ---
- 	  	Form Responses 1
- 		
- 
-Explore
-
-
 
 ### Data Structure Alignment
 
@@ -423,9 +397,6 @@ it might look like:
 0x56 0x78 0x12 0x34
 
 ---
-
- 
-
 
 ### Unsigned and Signed Arithmetic Operations
 
@@ -618,22 +589,7 @@ char* extractDNA(uint32_t u) {
 *Part C*. *4*.
 This is an exercise in the standard sizes of various primitive data types. An unsigned 32-bit integral data type like `uint32_t` is, of course, 32 bits, or 4 bytes long. A `char` is 1 byte long. The compression operation reduces 16 bytes of information to 4 bytes of storage space. Hence, we have a compression ratio of 16 / 4 = *4*.
 
----
-
-danielnorman@g.ucla.edu
-[UPE Tutoring] Practice Problems (Fall '16) (Responses)
-[UPE Tutoring] Practice Problems (Fall '16) (Responses)
- 
-Comments Share
-FileEditViewInsertFormatDataToolsFormAdd-onsHelpAll changes saved in Drive
-     $%  123  Arial  
-10
-     
- 
-  
- 
-                       
- 
+--- 
 
 ### About leaq and movq in assembly
 
@@ -649,16 +605,7 @@ After movq, %rax stores 100
 After movq, %rax stores 10
 
 
-```
-```
-
----
-
-
-
-To enable screen reader support, press shortcut ⌘+Option+Z. To learn about keyboard shortcuts, press shortcut ⌘slash.
- 
- 
+--- 
  
 
 ### About leaq and movq in assembly
@@ -675,18 +622,7 @@ After movq, %rax stores 100
 After movq, %rax stores 10
 
 
-```
-```
-
 ---
-
-
- 	  	Form Responses 1
- 		
- 
-Explore
-
- 
 
 ### About leaq and movq in assembly
 
@@ -704,13 +640,13 @@ After movq, %rax stores 10
 ---
 
 
-
 ### Matching C code to Assembly
 
 *Contributed by Miranda Ku*.
 
 Match the following C code snippets to their corresponding x86-64 ASM.
 
+```
 1.
 int func_1(int x, int y, int z) {
   return x+y;
@@ -744,7 +680,9 @@ int func_6(int x, int y, int z) {
   while (x > y) x = x >> z;
   return (x > z) ? x : y;
 }
+```
 
+```
 A. 
 .L0:
         pushq        %rbp
@@ -855,6 +793,7 @@ F.
         xorl        -8(%rbp), %eax
         popq        %rbp
         ret
+```
 
 #### Solution
 
