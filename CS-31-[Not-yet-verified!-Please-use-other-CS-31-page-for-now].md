@@ -3299,3 +3299,131 @@ string getHint(string secret, string guess) {
 ```
 
 ---
+
+### Remove character from string
+*Contributed by Robert Zalog*
+
+Implement the function provided by the following function header:
+
+`void removeCharacter(char *cstring, char c);`,
+
+which removes the character `c` from the C-string `cstring`. _There is guaranteed to be only one instance of the character_ `c` _in_ `cstring`.
+
+#### Example 
+
+Example function call:
+
+```c++
+// cstring defined as "hello world"
+removeCharacter(cstring, 'w');
+// cstring is now "hello orld"
+```
+
+An example of invalid input:
+
+```c++
+// cstring defined as "hello world"
+removeCharacter(cstring, 'l');
+// invalid output, more than one instance of 'l' in cstring
+```
+
+#### Solution 
+
+```cpp
+void removeCharacter(char *cstring, char c)
+{
+	char *temp;
+	for ( ; *cstring != '\0'; cstring++) {
+		if (*cstring == c) {
+			temp = cstring+1;
+			while (*cstring != '\0') {
+				*cstring = temp;
+				cstring++;
+			}
+		}
+	}
+}
+``` 
+
+---
+
+### Possible Palindrome
+
+*Shaan Mathur*.
+
+Given a string, can you determine if we can form a palindrome using those letters? Don't worry about actually rearranging the letters, we just want to see if it's possible.
+
+Write a function possiblePalindrome that takes a string as an argument and returns a bool. This function should return true if the letters in the string can be rearranged
+such that a palindrome can be formed. If not, it should return false.
+
+#### Example
+
+racecar -> true
+racecra -> true
+rcaearc -> true
+racecara -> false
+etc.
+
+#### Solution
+
+```cpp
+#include <string>
+
+using namespace std;
+
+// We want to determine whether the given string can be rearranged to form
+// a palindrome. In other words, there should be an even amount of letters of each type.
+
+// NOTE: This is a CS31 approach to the problem. In CS32, you will learn approaches that are
+// even cooler, faster, and more interesting than this approach.
+
+
+bool possiblePalindrome(string word) {
+    char foundOdd = '\0';
+    for (int i = 0; i < word.size(); i++) {
+        int count = 0;  // number of instances of word[i]
+        for (int j = 0; j < word.size(); j++) {
+            if (word[i] == word[j])
+                count++;
+        }
+        // If there is an even amount, then there should be a way to rearrange the
+        // characters so that we can form a palindrome (since we can divide them 
+        // and place each half on each side of our palindrome.
+
+        // If there is an odd amount, then that is acceptable if word is of odd size 
+        // (one character in the middle will have no matching pair) and there an odd 
+        // amount occurs only once (only ONEcharacter has no matching pair).
+
+        if (count % 2 == 1) {
+            // count is odd so we have one unmatched pair
+            if (word.size() % 2 == 1 && (foundOdd == '\0' || foundOdd == word[i])) {
+                // word size is odd and we hadn't found an unmatched pair before (or 
+                // we did, but for this letter), so it's okay
+                foundOdd = word[i];
+                continue;
+            } else {
+                // word size is even OR we already found an unmatched pair before. 
+                // Either way, this doesn't work
+                return false;
+            }
+         }
+    }
+
+    return true;  // We were able to check every letter successfully! We CAN form a palindrome!
+}
+
+/* Closing thoughts... 
+   
+   Is there a case where this function wouldn't work? It's subtle, but possible. Think about it...
+
+   (And an optional hint to motivate CS32)
+
+   Is there anything about this implementation that seems unnecessary? If the string was of length
+   10, how many times would we check if word[i] == word[j]? How about 100? 1000? How about for 
+   arbitrary N?
+
+   Believe it or not, if you take CS32 you'll figure out how to do this with only one for loop... :)
+*/
+```
+
+---
