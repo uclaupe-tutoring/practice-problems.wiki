@@ -192,7 +192,7 @@ void addingpar(const vector<string>& v, string str, int n, int m) {
 
 ---
 
-## CS32
+
 
 ### nodeCount
 
@@ -221,7 +221,7 @@ int nodeCount(Node *node) {
 
 ---
 
-## CS32
+
 
 ### Recursively Reverse Words
 
@@ -301,7 +301,7 @@ void print_names(const list &names) {
 ```
  ---
 
-## CS32
+
 
 ### Multiplying Two Integers Using EXCITING RECURSION
 
@@ -367,7 +367,7 @@ int main() {
 
 ---
 
-## CS32
+
 
 ### Breadth-First Traversal of Binary Tree
 
@@ -417,7 +417,7 @@ void printTree(Node* root) {
 
 ---
 
-## CS32
+
 
 ### finding the duplicate value in an array
 
@@ -458,7 +458,7 @@ int main() {
 ```
 
 ---
-## CS32
+
 
 ### Car Dealership
 
@@ -640,7 +640,7 @@ int main() {
 
 ---
 
-## CS32
+
 
 ### Maximum Height of a Binary Tree
 
@@ -680,7 +680,7 @@ int getHeight(Node* n) {
 ```
 
 ---
-## CS32
+
 
 ### Given a linked list, determine if it has a cycle in it
 
@@ -711,7 +711,7 @@ public boolean hasCycle(ListNode head) {
 
 ---
 
-## CS32
+
 
 ### Index of Non Repeated Character
 
@@ -780,7 +780,7 @@ int firstUniqueCharacter(string s) {
 
 ---
 
-## CS32
+
 
 ### Length of Largest Increasing Subsequence
 
@@ -830,7 +830,7 @@ int coolFunc(const vector<int> &v) {
 ```
 
 ---
-## CS32
+
 ### Are two strings anagrams?
 *Contributed by Justin Hong*.
 Write a function to determine whether two strings are anagrams. You may use the std::sort function after including <algorithm>.
@@ -850,7 +850,7 @@ bool isAnagram(string first, string second) {
 ```
 ---
 
-## CS32
+
 
 ### Remove Duplicates
 
@@ -880,7 +880,7 @@ void removeDuplicates(node* root) {
 ```
 
 ---
-## CS32
+
 
 ### Palindromes with Queues and Stacks
 
@@ -938,7 +938,7 @@ bool isPalindrome(string s) {
 ```
 
 ---
-## CS32
+
 
 ### Intersection of Vectors
 
@@ -992,7 +992,7 @@ vector<int> intersection(vector<int> vec1, vector<int> vec2) {
 
 ---
 
-## CS32
+
 
 ### Two Sum Class
 
@@ -1080,7 +1080,7 @@ int main() {
 
 ---
 
-## CS32
+
 
 ### Loopless Array Sum
 
@@ -1104,7 +1104,7 @@ int arraySum(int a[], int n) {
 
 ---
 
-## CS32
+
 
 ### Counting Array Duplicates, part 2
 
@@ -1164,7 +1164,7 @@ int countDups(int ** arr, int height, int width) {
 ```
 
 ---
-## CS32
+
 
 ### code tracing in class and structs
 
@@ -1257,7 +1257,7 @@ void invertTree(Node* root) {
 
 ---
 
-## CS32
+
 
 ### Linked List Implementation. 
 
@@ -1361,7 +1361,7 @@ Finally, based on these two, we can take it to the next level in add. It is simi
 Additionally, it may be of interest to note that in order to avoid memory leaks, a destructor must be defined for the class to remove all the children. 
 
 ---
-## CS32
+
 
 ### Is Binary Tree Balanced?
 
@@ -1401,7 +1401,7 @@ int height(TreeNode* root) {
 ```
 
 ---
-## CS32
+
 
 ### Middle of a Linked List
 
@@ -1435,7 +1435,7 @@ node* middle(node* head) {
 
 ---
 
-## CS32
+
 
 ### Remove non-terminal node from linked list
 
@@ -1517,7 +1517,7 @@ int main() {
 
 ---
 
-## CS32
+
 
 ### split function
 
@@ -1561,7 +1561,7 @@ vector<string> split(string s) {
 
 ---
 
-## CS32
+
 
 ### Calculus + Coding: Everyone's Favorite
 
@@ -1603,7 +1603,7 @@ vector<int*> derive(vector<int*> polynomial) {
 
 ---
 
-## CS32
+
 
 ### Find a node in a binary tree
 
@@ -1636,7 +1636,7 @@ bool exists(Node *root, Node *dest) {
 
 ---
 
-## CS32
+
 
 ### Swap Adjacent Pairs in Linked List
 
@@ -1702,7 +1702,7 @@ ListNode* swapPairs(ListNode* head) {
 
 ---
 
-## CS 32
+
 
 ### Search of a Binary Search Tree
 
@@ -1749,7 +1749,7 @@ bool search(Node* a, int dest) {
 ```
 
 ---
-## CS32 [the class this problem is for]
+ [the class this problem is for]
 
 ### Balanced Parentheses Question
 
@@ -1806,7 +1806,7 @@ class Expression {
 
 ---
 
-## CS32
+
 
 ### Depth of X
 
@@ -1877,7 +1877,7 @@ int main() {}
 
 ---
 
-## CS32
+
 
 ### Your Problem Title
 
@@ -1923,7 +1923,7 @@ void remove(int val, Node* head) {
 ```
 
 ---
-## CS32
+
 
 ### Find the first missing number
 
@@ -1966,7 +1966,7 @@ unsigned firstMissing(vector<unsigned> boxNums) {
 
 ---
 
-## CS 32
+
 
 ### Lowest Common Ancestor
 
@@ -2000,7 +2000,7 @@ Node* findLowestCommonAncestor(Node* root, Node* a, Node* b) {
 
 ---
 
-## CS32
+
 
 ### Multiple Inheritance Constructor/Destructor Order
 
@@ -2056,7 +2056,7 @@ In case of Multiple Inheritance, constructors of base classes are always called 
 
 ---
 
-## CS32
+
 
 ### LotsOfFours
 
@@ -2090,7 +2090,7 @@ int lotsOfFours(int k) {
 
 ---
 
-## CS32
+
 
 ### Postfix Arithmetic Evaluation
 
@@ -2163,7 +2163,7 @@ int evalPostfix(char* c) {
 
 ---
 
-## CS32
+
 
 ### Maximum Profit of a Stock
 
@@ -2223,7 +2223,7 @@ int maxProfit(const vector<int>& stock) {
 
 ---
 
-## CS32
+
 
 ### Merge
 
@@ -2274,7 +2274,7 @@ int* merge(int list1[], int n1, int list2[], int n2) {
 
 ---
 
-## CS32
+
 
 ### Class Composition and a Little Polymorphism
 
@@ -2377,7 +2377,7 @@ It's over.
 
 ---
 
-## CS32
+
 
 ### Inheritance: Animal and Dog
 
@@ -2408,7 +2408,7 @@ class Dog : public Animal {
 ```
 
 ---
-## CS32
+
 
 ### Recursive Cube Root Approximation
 
@@ -2450,7 +2450,7 @@ double cbrt(double d, double epsilon) {
 ```
 
 ---
-## CS32
+
 
 ### Inserting Elements Anywhere in a Doubly Linked List
 
@@ -2519,7 +2519,7 @@ void insertValue(Node* &head, int value, int position) {
 }
 ```
 ---
-## CS32
+
 
 ### Reverse Linked lIst
 
@@ -2617,7 +2617,7 @@ int main() {
 ```
 
 ---
-## CS32
+
 ### Linked Set 
 *Contributed by Wandi Liu*
 
@@ -2723,7 +2723,7 @@ class SLL{
 ```
 ---
 
-## CS32
+
 
 ### Symmetric Binary Tree
 
@@ -2814,7 +2814,7 @@ int main() {
 
 ---
 
-## CS32
+
 
 ### Recursive Word Search
 
@@ -2862,7 +2862,7 @@ bool recursiveWordSearch(char c[][5], string s, int row, int col) {
 
 ---
 
-## CS32
+
 
 ### Merge Intervels
 
@@ -2932,7 +2932,7 @@ vector<Interval> merge(vector<Interval> intervals) {
 ```
 
 ---
-## CS32
+
 ### Recursive binary search on an array
 *Contributed by Robert Zalog*
 
