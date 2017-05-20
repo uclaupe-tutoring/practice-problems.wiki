@@ -1752,7 +1752,7 @@ bool search(Node* a, int dest) {
 ```
 
 ---
- [the class this problem is for]
+ 
 
 ### Balanced Parentheses Question
 
@@ -2982,4 +2982,637 @@ int findNumHelper(int *nums, int start, int end, int num)
         }
 }
 ```
+---
+
+
+
+### Ways to Count
+
+*Contributed by Lucas Tecot*.
+
+You are given a whole number and must count up to it in increments of 1 and 2. Find the number of ways you can count to that number.
+
+#### Example
+
+For the number 3, we return 3. (1+1+1, 1+2, or 2+1)
+
+For the number 4, we return 5. (1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2)
+
+#### Solution
+
+It turns out that this problem is essentially just fibonacci numbers. You can do it with recursion but using a loop is much more efficient.
+
+```cpp
+int numCounts(int n) {
+  if (n <= 0) 
+    return 0;
+  if (n <= 2) 
+    return n;
+  int p2 = 1;
+  int p1 = 2;
+  int total = 0;
+  for (int i = 3; i <= n; i++) {
+    total = p1 + p2;
+    p2 = p1;
+    p1 = total;
+  }
+  return total;
+}
+```
+
+---
+
+
+
+### Repeat Finder
+
+*Contributed by Bibek Ghimire*.
+
+Your problem description. Remember to wrap in-line code in `ticks`!
+
+Write a function that takes as input a string of arbitrary length and returns a vector of all substrings of length 4 that appear more than once within the input string. 
+
+The function declaration should look like:
+`vector<string> findRepeats(string s);`
+
+Your function must run in O(N) time, where N is the length of the input string.
+
+#### Example
+
+``
+vector<string> repeats = findRepeats(“ABCABCADEFADEFA”);
+// repeats contains [“ABCA”, “ADEF”, “DEFA”]
+``
+#### Solution
+
+```cpp
+#include <iostream>
+#include <string>
+#include <vector>
+#include <unordered_set>
+using namespace std;
+
+vector<string> findRepeats(string s) {
+    unordered_set<string> substrings;
+    unordered_set<string> matches;
+    const int size = s.size();
+    const int length = 4;
+
+    // Start out with first substring to test against
+    substrings.insert(s.substr(0, length));
+
+    for (int i = 1; i <= (size - length); i++) {
+        string currSub = s.substr(i, length);
+
+        // Current substring exists earlier in the string
+        if (substrings.find(currSub) != substrings.end()) {
+            matches.insert(currSub);
+        }
+
+        substrings.insert(currSub);
+    }
+
+    vector<string> m;
+    for (unordered_set<string>::iterator it = matches.begin(); it != matches.end(); it++) {
+        m.push_back(*it);
+    }
+
+    return m;
+}
+
+int main() {
+    // cout >> findRepeats("ABCABCADEFADEFA");
+    vector<string> m = findRepeats("ABCABCADEFADEFA");
+    for (int i = 0; i < m.size(); i++) {
+        cout << m[i];
+    }
+}
+```
+
+---
+
+
+
+### Choosing the Right Container
+
+*Contributed by Eric Tan.*
+
+
+For each situation, choose the most appropriate data structure from the following C++ STL containers:  
+- list, stack, queue, set, unordered_set, map, unordered_map  
+
+Then list the time complexity of performing the action specified in the situation. Explain why the container you chose is appropriate.
+  
+1.  A bank wants to keep a catalogue of all of its customers' names. It frequently adds new customers to its catalogue and searches for existing customers' names. It also wants to maintain alphabetical ordering of the customers by last name. Which STL container should be used, and what is the time complexity of finding a certain customer in the catalog of n customers?  
+2.  A school wants to keep track of the name and ID number for each of its students. The student population changes relatively little over time. The school wants to be able to quickly and frequently search up a student's ID number given a student's name. Which STL container should be used, and what is the time complexity of finding a student's ID number if the school has k students?
+3.  A company that makes gaming consoles has sold out on its most popular console, and it wants to keep a wait list for people who wish to buy the console when more are in stock. People who reserve a spot on the wait list earlier should be the first ones to obtain the console once more are released. What STL container should be used, and what is the time complexity of finding a certain person's position on the wait list, assuming there are m people on the wait list?
+
+#### Solution
+
+1. set, O(log(n)). A set is typically implemented as a binary search tree. A BST is capable of having an unlimited size (without impacting performance), and it uses only as much space as it needs (one per element). In addition, it maintains an ordering on the elements, as needed for the customer's last name.
+2. unordered_map, O(1). An unordered_map is essentially a hash table that maps a key to a value, which is appropriate for pairing a student's name with his or her ID number. On average, a (well-designed) hash table can search up a key in constant time. Since the student population remains roughly the same, there is no need to worry about expanding the size of the hash table or any impact size expansion may have on its performance. Also, there are no requirements on any ordering.
+3. queue, O(m). A queue is a FIFO data structure, which makes sense for this situation because the people who get on the wait list first should get off the wait list first when the console restocks.
+
+---
+
+
+
+### Check if a tree is a BST
+
+*Contributed by Caroline Quigg*.
+
+Write a function: bool isBST(Node* root).
+This function will be used to determine if a tree is a binary search tree or not.
+Assume that the convetion we are using for BST is that values less than or equal are on the left
+and values strictly greater than are on the right. 
+It is ok to implement auxiliary functions.
+
+#### Solution
+
+The idea behind the solution is that the children of a node should fall into a range depending on its ancestors. For example, the left child of any given node should be less than or equal to its parent, but it must also be less than its parent's parent and so on. So we keep track of the range a child node's value by keeping track of a max and min value, which we update as we recurse. 
+
+```cpp
+//
+//  practiceCS32.cpp
+//  greet
+//
+//  Created by Caroline Quigg on 11/12/16.
+//  Copyright © 2016 Caroline Quigg. All rights reserved.
+//
+#include<climits>
+struct Node{
+    int value;
+    Node* left;
+    Node* right;
+};
+
+
+bool isBSTHelper(Node* root, int min, int max) {
+    if ( root == nullptr)
+        return true;
+    
+    if ((root->value <= min) || (root->value > max)) {
+        return false;
+    }
+    
+    if (!isBSTHelper(root->left, min, root->value) ||
+        !isBSTHelper(root->right, root->value, max)) {
+        return false;
+    }
+    
+    return true;
+}
+
+bool isBST(Node* root)  {
+    return isBSTHelper(root, INT_MIN, INT_MAX);
+}
+
+
+```
+
+---
+
+### Minimum Depth of a Binary Tree
+*Contributed by Hye Won (Helen) Lee*.
+Find the minimum depth of a binary tree. The minimum depth is the lowest level of a tree, starting from the root node.
+ #### Solution
+ ```cpp
+ struct Node { int val; Node* left; Node* right; };
+ int minDepth(Node* root) {
+     if (root == nullptr) return 0;
+     if (root->left == nullptr && root->right == nullptr) return 1;
+     if (!root->left) return minDepth(root->right) + 1;
+     if (!root->right) return minDepth(root->left) + 1;
+     return min(minDepth(root->left), minDepth(root->right)) + 1;
+}
+```
+
+---
+
+
+### A Reference or a Pointer?
+
+*Contributed by Nikhil Kansal*.
+
+You are given the following code snippet.
+
+```c++
+#include <iostream>
+
+class Base {
+ public:
+    Base(int, int&, int);
+    virtual ~Base();
+    virtual void print() const {
+        std::cout << a << ", " << b << ", " << *c << std::endl;
+    }
+ private:
+    int a;
+    int& b;
+    int* c;
+};
+
+/******
+ ******
+ * Implement the constructor and destructor of Base here
+ ******
+ ******
+ */
+
+class Derived : public Base {
+ public:
+    Derived(int, int&, int);
+    virtual ~Derived();
+    virtual void print() const {
+        std::cout << "Called from Derived: " << std::endl;
+        Base::print(); 
+    }
+};
+
+/******
+ ******
+ * Implement the constructor and destructor of Derived here
+ ******
+ ******
+ */
+
+int main() {
+    int x = 10;
+    Base b(5, x, 15);
+    b.print();
+
+    int y = 25;
+    Derived d(20, y, 30);
+    d.print();
+
+    return 0;
+}
+```
+
+Assume that everything written already is correct. Your job is to **only implement the constructors and destructors** of the `Base` and `Derived` classes such that running the program outputs exactly the following: 
+
+```
+Constructing Base Class
+5, 10, 15
+Constructing Base Class
+Constructing Derived Class
+Called from Derived:
+20, 25, 30
+Destructing Derived Class
+Destructing Base Class
+Destructing Base Class
+```
+
+You may not change any of the written code. Only add code in the commented areas of the following code snippet.
+
+#### Solution
+
+Notice the use of the initializer list to create the Base class, and also to assign the reference variable.
+
+```cpp
+#include <iostream>
+
+class Base {
+ public:
+    Base(int, int&, int);
+    virtual ~Base();
+    virtual void print() const {
+        std::cout << a << ", " << b << ", " << *c << std::endl;
+    }
+ private:
+    int a;
+    int& b;
+    int* c;
+};
+
+Base::Base(int _a, int& _b, int _c) : a(_a), b(_b) {
+    std::cout << "Constructing Base Class" << std::endl;
+    c = new int;
+    *c = _c;
+}
+
+Base::~Base() {
+    std::cout << "Destructing Base Class" << std::endl;
+    delete c;
+}
+
+class Derived : public Base {
+ public:
+    Derived(int, int&, int);
+    virtual ~Derived();
+    virtual void print() const {
+        std::cout << "Called from Derived: " << std::endl;
+        Base::print(); 
+    }
+};
+
+Derived::Derived(int _a, int& _b, int _c) : Base(_a, _b, _c) {
+    std::cout << "Constructing Derived Class" << std::endl;
+}
+
+Derived::~Derived() {
+    std::cout << "Destructing Derived Class" << std::endl;
+}
+
+int main() {
+    int x = 10;
+    Base b(5, x, 15);
+    b.print();
+
+    int y = 25;
+    Derived d(20, y, 30);
+    d.print();
+
+    return 0;
+}
+```
+---
+
+
+
+### Inheritance and Polymorphism Code Tracing
+
+*Contributed by Michael Germano*.
+
+Given the following classes and main function, find the integer `result`. 
+
+```
+
+class foo {
+ public:
+    explicit foo(int x) : y(x) {
+        if (y % 2 == 0) {
+            y *= 4;
+            y-= 1;
+        } else {
+            y *= 3;
+        }
+    }
+    virtual int doSomething() {
+        y -= 3;
+        return y;
+    }
+ private:
+    int y;
+};
+
+class bar : public foo {
+ public:
+    explicit bar(int x): foo(x * 2 + 1), x(x) {}
+    virtual int doSomething() {
+        int f = foo::doSomething();
+        x *= f;
+        return x;
+    }
+    
+ private:
+    int x;
+};
+
+int main() {
+    foo * a = new bar(3);
+    foo b(4);
+    int result = a->doSomething() - b.doSomething();
+    
+    // What is result?
+    delete a;
+}
+
+```
+
+---
+
+#### Solution
+
+ `result == 42`
+
+ Starting at main, we create `foo * a` that points to a dynamically allocated bar object called a. We first enter bar's constructor for a. Here we construct foo with value 7, since 3 * 2 + 1 = 7.
+
+ We then enter foo's constructor. Since 7 is odd, we multiply it by 3 (y is now 21 for a).
+ Now we set x for a to 3 and our construction for a is finished.
+
+ Next we create b, constructing it with value 4. Since 4 is even we multiply by 4 and subtract 1 (y is now 15 for b).
+ 
+ We then we calculate `a->doSomething()`. Since this function is virtual, we call the function for the bar class. 
+ This function then calls `foo::doSomething();` which returns 18 since 21 - 3 = 18.
+ Next we multiply x (which is 3) by this result which gives 3*18 = 54 and we return this value.
+
+ For the `b.doSomething()` function call, we simply subtract 3 from our y value (15) and return this value (12).
+ Lastly we set our `result` integer to the difference between these two values: result = 54 - 12 = 42 and we are done.
+
+---
+
+
+
+### Inorder Tree Traversal
+
+*Contributed by Shirley He*
+
+Given the root pointer to a binary search tree, implement the
+following function to print the tree in-order (use recursion):
+* `void inOrder(Node* root);`
+
+#### Example
+
+Suppose level order of the tree : A / B C / D E F G / H I J K L 
+
+Inorder : H D I B J E K A L F C G
+
+#### Solution
+
+```cpp
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int key;
+    Node* left;
+    Node* right;
+};
+
+void inOrder(Node* root) {
+    if ( root ) {
+        inOrder(root->left);
+        cout << root->key << " ";
+        inOrder(root->right);
+    }
+}
+
+int main() {
+    Node* root;
+    root->key = 10;
+    root->left = new Node;
+    root->left->key = 20;
+    root->left->left = nullptr;
+    root->left->right = nullptr;
+    root->right = nullptr;
+    
+    inOrder(root);
+    return 0;
+}
+```
+---
+
+
+
+### Queue of Two Stacks
+
+*Contributed by William Shao*.
+
+Implement a FIFO (first in first out) queue<int> class. The only member variables you
+can use are two std::stack<int>s. Implement the class using the following skeleton:
+
+```
+#include <stack>
+class StackQueue{
+    private:
+        std::stack<int> stackOne;
+        std::stack<int> stackTwo;
+    public:
+        void push(int x) { //Push an int into the queue
+
+        }
+        
+        void pop(){ //Remove the oldest int in the queue
+        
+        }
+
+        int front() { //Return the oldest value queue (Don't remove it)
+
+        }
+}
+```
+
+#### Solution
+
+Imagine putting the stacks head to tail. We push to the top of one stack and when we want to pop,
+we "pour" the contents of the first stack into the second, so now the oldest values are on top 
+and newest on bottom.
+
+```cpp
+#include <stack>
+class StackQueue {
+ private:
+        std::stack<int> stackOne;
+        std::stack<int> stackTwo;
+        
+ public:
+        void push(int x) {  // Push an int into the queue
+            stackOne.push(x);
+        }
+
+        void pop() {  // Remove the oldest int in the queue
+            if (stackOne.empty() && stackTwo.empty()) {
+                return;
+            }
+            
+            if (stackTwo.empty()) {
+                while (!stackOne.empty()) {
+                    stackTwo.push(stackOne.top());
+                    stackOne.pop();
+                }
+            }
+            stackTwo.pop();
+        }
+
+        int front() {  // Return the oldest value queue (Don't remove it)
+            if (stackTwo.empty()) {
+                while (!stackOne.empty()) {
+                    stackTwo.push(stackOne.top());
+                    stackOne.pop();
+                }
+            }
+            return stackTwo.top();
+        }
+}
+```
+
+---
+
+ 
+
+### Binary Search Tree to Linked list
+
+*Contributed by Richard Yu*.
+
+Given a binary search tree with numbers already input form a sorted linked list. It may call other functions you write. Which traversion will you use through the binary search tree?
+
+#### Example
+
+Given the implementation of the Tree and List nodes:
+
+struct TreeNode {
+    int val;
+    TreeNode* leftChild;
+    TreeNode* rightChild;
+    explicit TreeNode(int val) {
+        this.val = val;
+        leftChild = nullptr;
+        rightChild = nullptr;
+    }
+};
+
+struct ListNode {
+    int val;
+    ListNode* next;
+    explicit ListNode(int val) {
+        this.val = val;
+        next = nullptr;
+    }
+};
+
+#### Solution
+
+If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
+
+```cpp
+struct TreeNode {
+    int val;
+    TreeNode* leftChild;
+    TreeNode* rightChild;
+    explicit TreeNode(int val) {
+        this.val = val;
+        leftChild = nullptr;
+        rightChild = nullptr;
+    }
+};
+
+struct ListNode {
+    int val;
+    ListNode* next;
+    explicit ListNode(int val) {
+        this.val = val;
+        next = nullptr;
+    }
+};
+
+void inOrder(TreeNode* currNode, ListNode* head) {
+    if (currNode->leftChild != nullptr) {
+        inOrder(currNode->leftChild);
+    }
+    
+    // I'm sure there's a faster way to do this
+    if (head == nullptr) {
+        head = new ListNode(currNode->val);
+    } else {
+        ListNode* curr = head;
+        while (curr->next != nullptr) {
+            curr = curr->next;
+        }
+        curr->next = new ListNode(currNode->val);
+    }
+        
+    if (currNode->rightChild != nullptr) {
+        inOrder(currNode->rightChild);
+    }
+}
+
+ListNode* treeToList(TreeNode* treeHead) {
+    ListNode* listHead = nullptr;
+    // Calls in-order traversal
+    inOrder(treeHead, listHead);
+    return listHead;
+}
+```
+
 ---
