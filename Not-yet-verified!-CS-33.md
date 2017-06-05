@@ -2,16 +2,16 @@
 
 *Contributed by Sahil Gandhi*.
 
-You are given two numbers that are passed into a function. Find the sum of these two numbers WITHOUT using 
-operators like ++, +, --, -, *, /, and of that type. The ONLY valid options are &, |, <<, >>, and !. You may 
-use looks or recursion, whicever you are more comfortable with.
+You are given two numbers that are passed into a function. Find the sum of these two numbers WITHOUT using
+operators like ++, +, --, -, *, /, and of that type. The ONLY valid options are &, |, <<, >>, and !. You may
+use loops or recursion, whichever you are more comfortable with.
 
 #### Solution
 
-If you see in the solution, the carry bit is obtained by anding the two values together while the sum is by 
-xoring them. This can easily be seen when adding two one bit numbers (let's take 1 and 1). 1 & 1 = 1 so there 
-is a carry of 1, and 1 ^ 1 = 0 which means the sum is 0. If we keep repeating this for each of the bits found 
-in b, then we can add the sum of the two values together quite fast without using any other kinds of 
+If you see in the solution, the carry bit is obtained by anding the two values together while the sum is by
+xoring them. This can easily be seen when adding two one bit numbers (let's take 1 and 1). 1 & 1 = 1 so there
+is a carry of 1, and 1 ^ 1 = 0 which means the sum is 0. If we keep repeating this for each of the bits found
+in b, then we can add the sum of the two values together quite fast without using any other kinds of
 operators.
 
 ```cpp
@@ -23,7 +23,7 @@ int addingWithoutRegOperators(int a, int b) {
        return b;
 
     while (b) {
-        carry = a & b;
+        int carry = a & b;
         a = a ^ b;
         b = carry << 1;
     }
@@ -32,20 +32,20 @@ int addingWithoutRegOperators(int a, int b) {
 ```
 
 ---
- 
+
 
 ### Smooth Operators
 
 *Contributed by Yaacov Tarko*.
 
 Your problem description. Remember to wrap in-line code in `ticks`!
-The following program assumes the following declarations: 
+The following program assumes the following declarations:
 `int x = rand();`
 `int y = rand();`
 `int ux = (unsigned) x;`
 `int uy = (unsigned) y;`
 
-Will each of the following statements ALWAYS evaluate to true? If so, explain. If not, give an example. 
+Will each of the following statements ALWAYS evaluate to true? If so, explain. If not, give an example.
 
 #1
 `(x^y)^x  == ((x+y)^y)^(x+y) ;`
@@ -53,15 +53,15 @@ Will each of the following statements ALWAYS evaluate to true? If so, explain. I
 `(x+y)>0 == (x>0) || (y>0);`
 #3
 `( (ux<<28)>>28) == ux ) == (ux & ~15 == 0 ) ||  (ux & ~15 == ~15 );`
-#4 
+#4
 `( ((ux << 28) >> 28) == ((x << 28 ) >> 28 ) || ( (x > 15) || (x < -15) );`
 
 #### Solution
 
-#1 always evaluates to true. Both sides of the expression are equivalent to y. 
-#2 evaluates to false when signed overflow occurs. For example, if x and y are both large positive numbers, x+y can be negative. 
-#3 always evaluates to true, since unsigned integer shifts use logical shifts. The (ux & !15 == ~15) term is a diversion; in reality the result of the term on the left side of the equality operator will always be the same as the result of (ux & ~15 == 0 ). 
-#4 evaluates to false when the fourth smallest significant bit of x is a one and x is between 15 and -15. In that case, ux << 28 >> 28 fills the most significant 28 bits with zeroes and x << 28 >> 28 fills the most significant 28 bits with ones. 
+#1 always evaluates to true. Both sides of the expression are equivalent to y.
+#2 evaluates to false when signed overflow occurs. For example, if x and y are both large positive numbers, x+y can be negative.
+#3 always evaluates to true, since unsigned integer shifts use logical shifts. The (ux & !15 == ~15) term is a diversion; in reality the result of the term on the left side of the equality operator will always be the same as the result of (ux & ~15 == 0 ).
+#4 evaluates to false when the fourth smallest significant bit of x is a one and x is between 15 and -15. In that case, ux << 28 >> 28 fills the most significant 28 bits with zeroes and x << 28 >> 28 fills the most significant 28 bits with ones.
 
 ---
 
@@ -77,7 +77,7 @@ What is the difference between CISC and RISC?
 
 CISC - More operations, less general purpose registers, Shorter program length, Slower clock speed, Variable length instructions, x86-64, Data and memory can be accessed in the same instruction,
 
-RISC - Less operations, more general purpose registers, Longer program length, Faster clock speed, Fixed length instructions, MIPS, Data and memory instructions are separated, 
+RISC - Less operations, more general purpose registers, Longer program length, Faster clock speed, Fixed length instructions, MIPS, Data and memory instructions are separated,
 
 And the most important difference between CISC and RISC is that their first characters differ.
 
@@ -155,7 +155,7 @@ First, looking at some of the starting lines of the code, some limitations on ou
         cmpl    $84, -4(%rbp)
         jne     .L5
 ```
-Because the first parameter resides in %edi, it is also located at -4(%rbp). According to the labels, if the input is also less than or equal to 74 or equal to 84, the function `BOOM()` is called. 
+Because the first parameter resides in %edi, it is also located at -4(%rbp). According to the labels, if the input is also less than or equal to 74 or equal to 84, the function `BOOM()` is called.
 
 ```
 .L5:
@@ -166,11 +166,11 @@ Because the first parameter resides in %edi, it is also located at -4(%rbp). Acc
         jne     .L6
         addl    $550, -4(%rbp)
 ```
-Moving on, we take a look at the segment of code denoted by L5. First, the input is doubled, and then it is compared to 40. If it is not equal to 40, we jump to L6. Note that because of the limitations on the input, double the input can never be 40. So we always jump to L6 for a correct input. 
+Moving on, we take a look at the segment of code denoted by L5. First, the input is doubled, and then it is compared to 40. If it is not equal to 40, we jump to L6. Note that because of the limitations on the input, double the input can never be 40. So we always jump to L6 for a correct input.
 
 In L6, if our value is not equal to 610, we jump to L7. In L7, no matter what our value is equivalent to, we jump to either L16 or L11. In other words, we always hit the `BOOM()` function. So it becomes clear that double our password must be 610. In order to reach `openChest()`, our password must be 305.
 
-As a sanity check, we will check what happens after we do not jump to L7 for an input of 305. 600 is subtracted from our value, leaving 10. Because 10 is not less than 4, we jump to L15, where 2 is added to our value, leaving 12. 12 is shifted right by two bits, leaving 3. And because 3 is equivalent to 3, openChest() is called. 
+As a sanity check, we will check what happens after we do not jump to L7 for an input of 305. 600 is subtracted from our value, leaving 10. Because 10 is not less than 4, we jump to L15, where 2 is added to our value, leaving 12. 12 is shifted right by two bits, leaving 3. And because 3 is equivalent to 3, openChest() is called.
 
 ---
 
@@ -181,22 +181,22 @@ As a sanity check, we will check what happens after we do not jump to L7 for an 
 
 Assume the following declarations:
 
-        `int x = rand();
-        float f = fool(); //f is not NaN
-        unsigned ux = rand();`
+    int x = rand();
+    float f = fool(); //f is not NaN
+    unsigned ux = rand();
 
 For the following C expressions, answer if the statement is always true or not.
 Note that "=>" represents an implication. A => B means that if you assume A to be true, you should answer the question "is B always true?"
 
-        a. (x>>20)==(~(x>>20)+1) => x==(int)(float)x
-        b. x>ux => (~x+1)<0
-        c. ux-2>=-2 => ux<=1
+    a. (x>>20)==(~(x>>20)+1) => x==(int)(float)x
+    b. x>ux => (~x+1)<0
+    c. ux-2>=-2 => ux<=1
 
 #### Solution
 
-        a. Yes
-        b. No
-        c. Yes
+    a. Yes
+    b. No
+    c. Yes
 
 ---
 
@@ -289,68 +289,12 @@ How many bytes would `array` consume in memory on a IA32 and x86-64 machine?
 #### Solution
 
 In IA32, `array` would consume 320 bytes.
-If we let `array` start at address a+0 bytes, the array of characters would take 3 bytes. The double v would be stored at a+8 because it each primitive data type must be aligned to an address that is a multiple of the number of bytes it requires. The int x would be stored at a+16 to a+20. In IA32, a pointer is 4 bytes long. This means that the array of pointers will start at a+20 and end at a+28. Finally, the overall structure s must be aligned to end at a+32 because each overall structure in an array must be aligned to match the largest alignment of its data types. Overall `array` would consume 32 * 10 = 320 bytes. 
+If we let `array` start at address a+0 bytes, the array of characters would take 3 bytes. The double v would be stored at a+8 because it each primitive data type must be aligned to an address that is a multiple of the number of bytes it requires. The int x would be stored at a+16 to a+20. In IA32, a pointer is 4 bytes long. This means that the array of pointers will start at a+20 and end at a+28. Finally, the overall structure s must be aligned to end at a+32 because each overall structure in an array must be aligned to match the largest alignment of its data types. Overall `array` would consume 32 * 10 = 320 bytes.
 
 In x86-64, `array` would consume 400 bytes.
-The main difference between switching from IA32 to x86-64 in this problem is that pointers are 8 bytes long instead of 4 bytes long. Up to the integer x, everything should be the same. Since pointers are 8 bytes long, they must be aligned to start at a+24 and end at a+40. There is no need for further alignment of the entire data structure because 40 is a multiple of 8, the largest alignment of the data types. Overall `array` would consume 40 * 10 = 400 bytes. 
+The main difference between switching from IA32 to x86-64 in this problem is that pointers are 8 bytes long instead of 4 bytes long. Up to the integer x, everything should be the same. Since pointers are 8 bytes long, they must be aligned to start at a+24 and end at a+40. There is no need for further alignment of the entire data structure because 40 is a multiple of 8, the largest alignment of the data types. Overall `array` would consume 40 * 10 = 400 bytes.
 
 ---
-
-### Data Structure Alignment
-
-*Contributed by Shannon Tom*.
-
-Consider the following structure:
-
-```
-struct s {
-char c[3];
-double v;
-int x;
-int* i[2];
-} array[10];
-```
-
-How many bytes would `array` consume in memory on a IA32 and x86-64 machine?
-
-#### Solution
-
-In IA32, `array` would consume 320 bytes.
-If we let `array` start at address a+0 bytes, the array of characters would take 3 bytes. The double v would be stored at a+8 because it each primitive data type must be aligned to an address that is a multiple of the number of bytes it requires. The int x would be stored at a+16 to a+20. In IA32, a pointer is 4 bytes long. This means that the array of pointers will start at a+20 and end at a+28. Finally, the overall structure s must be aligned to end at a+32 because each overall structure in an array must be aligned to match the largest alignment of its data types. Overall `array` would consume 32 * 10 = 320 bytes. 
-
-In x86-64, `array` would consume 400 bytes.
-The main difference between switching from IA32 to x86-64 in this problem is that pointers are 8 bytes long instead of 4 bytes long. Up to the integer x, everything should be the same. Since pointers are 8 bytes long, they must be aligned to start at a+24 and end at a+40. There is no need for further alignment of the entire data structure because 40 is a multiple of 8, the largest alignment of the data types. Overall `array` would consume 40 * 10 = 400 bytes. 
-
----
-
-### Data Structure Alignment
-
-*Contributed by Shannon Tom*.
-
-Consider the following structure:
-
-```
-struct s {
-    char c[3];
-    double v;
-    int x;
-    int* i[2];
-} array[10];
-```
-
-How many bytes would `array` consume in memory on a IA32 and x86-64 machine?
-
-#### Solution
-
-In IA32, `array` would consume 320 bytes.
-If we let `array` start at address a+0 bytes, the array of characters would take 3 bytes. The double v would be stored at a+8 because it each primitive data type must be aligned to an address that is a multiple of the number of bytes it requires. The int x would be stored at a+16 to a+20. In IA32, a pointer is 4 bytes long. This means that the array of pointers will start at a+20 and end at a+28. Finally, the overall structure s must be aligned to end at a+32 because each overall structure in an array must be aligned to match the largest alignment of its data types. Overall `array` would consume 32 * 10 = 320 bytes. 
-
-In x86-64, `array` would consume 400 bytes.
-The main difference between switching from IA32 to x86-64 in this problem is that pointers are 8 bytes long instead of 4 bytes long. Up to the integer x, everything should be the same. Since pointers are 8 bytes long, they must be aligned to start at a+24 and end at a+40. There is no need for further alignment of the entire data structure because 40 is a multiple of 8, the largest alignment of the data types. Overall `array` would consume 40 * 10 = 400 bytes. 
-
----
-
-
 
 ### Floating Point Arithmetic
 
@@ -360,16 +304,16 @@ Describe how the computer adds two floating point numbers. Describe how the comp
 
 #### Solution
 
-Addition: 
+Addition:
 Given (-1)^S1 M1 2^E1 + (-1)^S2 M2 2^E2 = (-1)^S M 2^E, assume E1 > E2. Align M1 and M2 based on binary, then add them together. S and M result from the addition. Since E1 > E2, E = E1 initially. If M >= 2, right shift M and increment E. If M < 1, left shift M by k until 1 <= M < 2, then decrement E by k. Overflow if E is out of range and round M to fix fraction precision.
 
-Multiplication: 
+Multiplication:
 Given (-1)^S1 M1 2^E1 * (-1)^S2 M2 2^E2 = (-1)^S M 2^E. S = S1 ^ S2, M = M1*M2, and E = E1 + E2. If M >= 2, right shift M and increment E. If E is out of range, overflow to infinity. Round M to fit fraction precision.
 
 
 ---
 
-        
+
 
 ### Endianess Review
 
@@ -403,14 +347,15 @@ Suppose we have the following C++ code.
 `unsigned int u = 25;`
 `int a = 50;`
 `std::cout << u - a << std::endl;`
-(a) What is the output ?
+(a) What is the output?
+
 (b) Suppose we check the integer type for a, would it show up as an int or an unsigned int ? Explain your answer.
 
 #### Solution
 (a) 2^32 - 25 (4294967271)
-    Why not 2^32 - 26 ? -1 overflows to 2^32 -1. Hence, we can derive a general formula for an arbitrary unsigned      integer,a which is -a = 2^32 - a.
-(b) int
-    The type of the variable stored in memory does not change when the expression is evaluated, it is merely converted to an     intermediate unsigned integer during the operation to match the unsigned integer on the left.     
+    Why not 2^32 - 26 ? -1 overflows to 2^32 -1. Hence, we can derive a general formula for an arbitrary unsigned integer, a which is -a = 2^32 - a.
+
+(b) int. The type of the variable stored in memory does not change when the expression is evaluated, it is merely converted to an intermediate unsigned integer during the operation to match the unsigned integer on the left.     
 
 ---
 
@@ -477,7 +422,7 @@ int main(int argc, char **argv) {
     char *extracted = extractDNA(u);
     printf("%s\n", extracted);
     free(extracted);
-    
+
     return 0;
 }
 ```
@@ -535,7 +480,7 @@ uint32_t compressDNA(char *a) {
         }
 
         bits = bits << (30 - (2 * i));
-        
+
         u = u | bits;
     }
 
@@ -586,39 +531,6 @@ char* extractDNA(uint32_t u) {
 *Part C*. *4*.
 This is an exercise in the standard sizes of various primitive data types. An unsigned 32-bit integral data type like `uint32_t` is, of course, 32 bits, or 4 bytes long. A `char` is 1 byte long. The compression operation reduces 16 bytes of information to 4 bytes of storage space. Hence, we have a compression ratio of 16 / 4 = *4*.
 
---- 
-
-### About leaq and movq in assembly
-
-*Contributed by Yujing Fan*.
-
-Go through the following assembly code, what would be stored in %rax  after the execution of movq? What would be stored in %rax after the leaq? Assume %rdi \
-initially stored value $5 and the value stored at address 5 is 67, the value stored at address 10 is 100. `movq (%rdi, %rdi) %rax leaq (%rdi, %rdi), %rax`
-
-
-#### Solution
-
-After movq, %rax stores 100
-After movq, %rax stores 10
-
-
---- 
- 
-
-### About leaq and movq in assembly
-
-*Contributed by Yujing Fan*.
-
-Go through the following assembly code, what would be stored in %rax after the execution of movq? What would be stored in %rax after the leaq? Assume %rdi \
-initially stored value $5 and the value stored at address 5 is 67, the value stored at address 10 is 100. `movq (%rdi, %rdi) %rax leaq (%rdi, %rdi), %rax`
-
-
-#### Solution
-
-After movq, %rax stores 100
-After movq, %rax stores 10
-
-
 ---
 
 ### About leaq and movq in assembly
@@ -626,24 +538,23 @@ After movq, %rax stores 10
 *Contributed by Yujing Fan*.
 
 Go through the following assembly code, what would be stored in %rax  after the execution of movq? What would be stored in %rax after the leaq? Assume %rdi \
-initially stored value $5 and the value stored at address 5 is 67, the value stored at address 10 is 100. `movq (%rdi, %rdi) %rax leaq (%rdi, %rdi), %rax`
+initially stored value $5 and the value stored at address 5 is 67, the value stored at address 10 is 100.
+
+    movq (%rdi, %rdi) %rax
+    leaq (%rdi, %rdi), %rax
 
 
 #### Solution
 
-After movq, %rax stores 100
-After movq, %rax stores 10
-
+After movq, %rax stores 100. After movq, %rax  stores 10
 ---
-
-
 ### Matching C code to Assembly
 
 *Contributed by Miranda Ku*.
 
 Match the following C code snippets to their corresponding x86-64 ASM.
 
-```
+```cpp
 1.
 int func_1(int x, int y, int z) {
   return x+y;
@@ -816,9 +727,9 @@ Suppose we have the following C++ code.
 (b) Suppose we check the integer type for a, would it show up as an int or an unsigned int ? Explain your answer.
 
 #### Solution
-(a) 2^32 - 25 (4294967271)
-    Why not 2^32 - 26 ? -1 overflows to 2^32 -1. Hence, we can derive a general formula for an arbitrary unsigned      integer,a which is -a = 2^32 - a.
-(b) int
+(a) `2^32 - 25 (4294967271)`
+    Why not 2^32 - 26 ? -1 overflows to 2^32 -1. Hence, we can derive a general formula for an arbitrary unsigned      integer, a which is `-a = 2^32 - a`.
+(b) `int`
     The type of the variable stored in memory does not change when the expression is evaluated, it is merely converted to an     intermediate unsigned integer during the operation to match the unsigned integer on the left.     
 ---
 
@@ -861,7 +772,6 @@ int findUnique(int a[], int size) {
     
     return a[0];
 }
-
 ```
 
 ---
@@ -936,21 +846,19 @@ A hacker could enter an "attack string" that takes up 20 bytes followed by an ad
 
 This issue can be resolved by using `fgets()` instead of `gets()`. The former includes protections against buffer overflow attacks.
 
+```cpp
+void getAttacked() {
+    char buf[4];
+    gets(buf);
+    // more code
+}
 ```
-
-    void getAttacked() {
-        char buf[4];
-        gets(buf);
-        // more code
-    }
-
-    // The assembly code may look like
-
-    getAttacked:
-        subq    $24, %rsp
-        movq    %rsp, %rdi
-        call    gets
-
+```
+// The assembly code may look like
+getAttacked:
+    subq    $24, %rsp
+    movq    %rsp, %rdi
+    call    gets
 ```
 
 ---
@@ -975,36 +883,25 @@ Different processes have different address spaces, while different threads in th
 
 *Contributed by Caroline Quigg*.
 
-You are given two integers, n and m, as well as two indices i and j.
-Write a function that inserts m into n, so that m starts a index j and ends at 
-index i. You can ignore leading zeros of m. You can assume that the indices you are given are 
-such that there is enough room to fit all of m. 
+You are given two integers, `n` and `m`, as well as two indices `i` and `j`.
+Write a function that inserts `m` into `n`, so that `m` starts a index `j` and ends at index `i`. You can ignore leading zeros of `m`. You can assume that the indices you are given are such that there is enough room to fit all of `m`. 
 
 #### Example
 
-Input  n = 10001000 , m = 0101, i = 1, j = 6
-Output n = 10001010
+Input  `n = 10001000`, `m = 0101`, `i = 1`, `j = 6`
+Output `n = 10001010`
 
 #### Solution
 
 The approach to this problem is as follows:
-First clear the bits i through j in n
-Shift m so that it lines up with i through j
+First clear the bits `i` through `j` in `n`
+Shift `m` so that it lines up with `i` through `j`
 Merge the two
 
-The process of clearing the bits will involve creating a bit mask so that all bits EXCEPT i through j 
-are covered.
+The process of clearing the bits will involve creating a bit mask so that all bits EXCEPT `i` through `j` are covered.
 
 
 ```cpp
-//
-//  practiceCS33.cpp
-//  greet
-//
-//  Created by Caroline Quigg on 11/12/16.
-//  Copyright © 2016 Caroline Quigg. All rights reserved.
-//
-
 int mergeBits(int n, int m, int i, int j) {
     // create sequence of all 1s
     int ones = ~0;
@@ -1027,13 +924,13 @@ int mergeBits(int n, int m, int i, int j) {
     
     return clear | shifted;
 }
-
 ```
 
 ---
 
 ### Power of Two
 *Contributed by Hye Won (Helen) Lee*.
+
 Write a constant time function using bitwise operators to return true if a number is a power of 2 and return false if it isn't.
 #### Solution
 ```cpp
@@ -1096,7 +993,7 @@ isPowerOfFour(1073741824) == true;
 
 If you solution would benefit from a textual description, put that here. If you only want to provide the code, then remove these sentences!
 
-```
+```c
 int isPowerOfFour(unsigned int x) {
   return ((x & (x - 1)) == 0) && ((x & 0x55555555) != 0);
 }
@@ -1122,14 +1019,14 @@ void swap(int &a, int &b) {
 }
 ```
 
-To see how this works let's look at an example using a = 15, and b = 6.
+To see how this works let's look at an example using `a = 15`, and `b = 6`.
 
-a in binary is `1111`.
-b in binary is `0110`.
+`a` in binary is `1111`.
+`b` in binary is `0110`.
 
 First we set `a = 1111 ^ 0110 = 1001`. Next we set `b = 0110 ^ 1001 = 1111`. Finally we set `a = 1001 ^ 1111 = 0110`.
 
-*Note: The if-check is needed for the instance when both numbers are the same, since `a ^ a = 0` and thus our method will not work.
+Note: The if-check is needed for the instance when both numbers are the same, since `a ^ a = 0` and thus our method will not work.
 ---
 
 
@@ -1160,42 +1057,41 @@ Fill in the blanks of the C code. The assembly code and the memory status for th
 ```
 Memory information given by gdb: 
 ```
-    >gdb foo
-    (gdb) x /8w 0x8048500
-    0x8048500 : 0x0804844c 0x08048454 0x0804845c 0x08048464  
-    0x8048510 : 0x0804846c 0x00000000 0x00000000 0x00000000`
+> gdb foo
+(gdb) x /8w 0x8048500
+0x8048500 : 0x0804844c 0x08048454 0x0804845c 0x08048464  
+0x8048510 : 0x0804846c 0x00000000 0x00000000 0x00000000`
 ```
 C code:
-```cpp
-    int foo(int op, int a, int b)
-    {
-        int result = 0;
-        switch (op)
-        {
-            case 0: ______________ ;
-            case 1: ______________ ;
-            case 2: ______________ ;
-            case 3: ______________ ;
-            case 4: ______________ ;
-        }
-        return result;
+```c
+int foo(int op, int a, int b)
+{
+    int result = 0;
+    switch (op){
+        case 0: ______________ ;
+        case 1: ______________ ;
+        case 2: ______________ ;
+        case 3: ______________ ;
+        case 4: ______________ ;
     }
+    return result;
+}
 ```
 #### Solution
-
-    int foo (int op, int a, int b)
-    {
-        int result = 0;
-        switch (op)
-        {
-            case 0: result = a & b; break;
-            case 1: result = a | b; break;
-            case 2: result = a ^ b; break;
-            case 3: result = ~a   ; break;
-            case 4: result = a + b; break;
-        }
-        return result;
+```c
+int foo (int op, int a, int b)
+{
+    int result = 0;
+    switch (op){
+        case 0: result = a & b; break;
+        case 1: result = a | b; break;
+        case 2: result = a ^ b; break;
+        case 3: result = ~a   ; break;
+        case 4: result = a + b; break;
     }
+    return result;
+}
+```
 ---
 
 
@@ -1220,49 +1116,44 @@ Write the binary representations of the following:
 #### Example
 
 Write your number with sign, followed by exponent bits, followed by fraction bits.
-For example, the number 0:
-0 0000 000
+For example, the number `0`:
+`0 0000 000`
 
 #### Solution
 
-Bias is 2^(k-1) - 1 where k is the number of exponent bits. So for our 8-bit floating point with
-four fraction bits, we have a bias of 2^(4-1) - 1 = 8-1 = 7.
+Bias is `2^(k-1) - 1` where `k` is the number of exponent bits. So for our 8-bit floating point with four fraction bits, we have a bias of `2^(4-1) - 1 = 8-1 = 7`.
 
-1. The smallest positive number will be a denormalized number with just a single bit in the fraction.
-This gives us:
-0 0000 001
+1. The smallest positive number will be a denormalized number with just a single bit in the fraction. This gives us:
+`0 0000 001`
 
 2. The largest denormalized number has all zeroes in the exponent and all ones in the fraction:
-0 0000 111
+`0 0000 111`
 
 3. The smallest normalized number has no fraction and a one in the exponent to make it normalized.
-0 0001 000
+`0 0001 000`
 
-4. To get a decimal value of one, we should have no fraction and a exponent value that gives us 2^0.
-Since our bias is 7, we need the exponent bits to hold 7:
-0 0111 000
+4. To get a decimal value of one, we should have no fraction and a exponent value that gives us `2^0`. Since our bias is 7, we need the exponent bits to hold 7:
+`0 0111 000`
 
-5. The largest normalized number will have a full fraction bit sequence and normalized bit sequence.
-However, if we fill our normalized bits with all ones we get a special case (infinity or NaN). So the
-highest exponent bit sequence that remains a normalized number is all ones minus one:
-0 1110 111
+5. The largest normalized number will have a full fraction bit sequence and normalized bit sequence. However, if we fill our normalized bits with all ones we get a special case (`infinity` or `NaN`). So the highest exponent bit sequence that remains a normalized number is all ones minus one:
+`0 1110 111`
 
 6. Infinity is represented by all ones in the exponent bits and a zero fraction bit sequence:
-0 1111 000
+`0 1111 000`
 
 ---
 
  
 
-### Your Problem Title
+### Float bit encoding
 
-*Float bit encoding*.
+*Contributed by Richard Yu*.
 
-What decimal number does the 4 byte floating point binary number: 00111111011100000000000000000000 represent?
+What decimal number does the 4 byte floating point binary number: `00111111011100000000000000000000` represent?
 
 #### Solution
 
-(-1)^S*M*(2)^E
+`(-1)^S*M*(2)^E`
 
 Floating point numbers are encoded as S Exp Frac
 S = 0 so the number is positive
