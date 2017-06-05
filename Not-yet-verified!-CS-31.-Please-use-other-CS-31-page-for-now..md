@@ -2641,17 +2641,17 @@ In our solution, we iterate through the plaintext letter by letter. A few items 
 using namespace std;
 
 string vigenere(string plaintext, string key) {
-string ciphertext;
+    string ciphertext;
 
-for (size_t i = 0; i < plaintext.length(); i++) {
-char plainChar = plaintext[i];
-char keyChar = key[i % key.length()];
+    for (size_t i = 0; i < plaintext.length(); i++) {
+        char plainChar = plaintext[i];
+        char keyChar = key[i % key.length()];
 
-char cipherChar = 'A' + (((plainChar - 'A') + (keyChar - 'A')) % 26);
-ciphertext += cipherChar;
-}
+        char cipherChar = 'A' + (((plainChar - 'A') + (keyChar - 'A')) % 26);
+        ciphertext += cipherChar;
+    }
 
-return ciphertext;
+    return ciphertext;
 }
 ```
 
@@ -2675,50 +2675,50 @@ Below is a code segment for the class Student, fill in the blank of functions `S
 using namespace std;
 
 class Student {
-public:
-Student() {
-Student_ID = 0;
-Student_grade = 0;
-Student_name = """";
-next_Student = nullptr;
-}
-Student(int ID, int grade, string name, Student* nextStudent);
+    public:
+        Student() {
+            Student_ID = 0;
+            Student_grade = 0;
+            Student_name = """";
+            next_Student = nullptr;
+        }
+        Student(int ID, int grade, string name, Student* nextStudent);
 
-int getID() {
-return Student_ID;
-}/*return the ID of current student*/
+        int getID() {
+            return Student_ID;
+        }/*return the ID of current student*/
 
-int getgrade() {
-return Student_grade;
-}/*return the grade of current student*/
+        int getgrade() {
+            return Student_grade;
+        }/*return the grade of current student*/
 
-string getname() {
-return Student_name;
-}/*return the name of current student*/
+        string getname() {
+            return Student_name;
+        }/*return the name of current student*/
 
-Student* getNextstudent() {
-return next_Student;
-}/*return the pointer that points to the next student*/
+        Student* getNextstudent() {
+            return next_Student;
+        }/*return the pointer that points to the next student*/
 
-int updateGrade(int score) {
-Student_grade = score;
-}  // update the current grade with new score
+        int updateGrade(int score) {
+            Student_grade = score;
+        }  // update the current grade with new score
 
-int get_nextGrade() {
-return next_Student->getgrade();
-}  // return the grade of next student
+        int get_nextGrade() {
+            return next_Student->getgrade();
+        }  // return the grade of next student
 
-private:
-int Student_ID;
-int Student_grade;
-string Student_name;
-Student* next_Student;
-};
-Student::Student(int ID, int grade, string name, Student* nextStudent) {
-Student_ID = ID;
-Student_grade = grade;
-Student_name = name;
-next_Student = nextStudent;
+    private:
+        int Student_ID;
+        int Student_grade;
+        string Student_name;
+        Student* next_Student;
+    };
+    Student::Student(int ID, int grade, string name, Student* nextStudent) {
+    Student_ID = ID;
+    Student_grade = grade;
+    Student_name = name;
+    next_Student = nextStudent;
 }
 
 ```
@@ -2969,27 +2969,27 @@ using namespace std;
 // you can also implement your own reverse function
 
 string reverseWords(string s) {
-string str = "";
-int l = s.size();
-if (!l)
-return;
-reverse(s.begin(), s.end());
-int index = 0;
-for (int i = 0; i < l; i++) {
-if (s[i] != ' ') {
-if (index != 0) 
-s[index++] = ' ';
-int j = i;
-for (j = i; j < l && s[j] != ' '; j++) {
-s[index] = s[j];
-index++;
-}
-reverse(s.begin()+index-(j-i), s.begin()+index);
-i = j;
-}
-}
-s.erase(s.begin()+index, s.end());
-return s;
+    string str = "";
+    int l = s.size();
+    if (!l)
+        return;
+    reverse(s.begin(), s.end());
+    int index = 0;
+    for (int i = 0; i < l; i++) {
+        if (s[i] != ' ') {
+            if (index != 0) 
+            s[index++] = ' ';
+            int j = i;
+            for (j = i; j < l && s[j] != ' '; j++) {
+                s[index] = s[j];
+                index++;
+            }
+            reverse(s.begin()+index-(j-i), s.begin()+index);
+            i = j;
+        }
+    }
+    s.erase(s.begin()+index, s.end());
+    return s;
 }
 
 ```
@@ -3080,29 +3080,29 @@ The only tricky part is the line right before `return result`, which includes th
 using namespace std;
 
 string compress(const string& s) {
-if (s.empty())
-return s;
-string result;
-char prev = s[0];
-int count = 1;
-for (int i = 1; i < s.size(); i++) {
-if (prev == s[i]) {
-count++;
-} else {
-result += to_string(count) + prev;
-prev = s[i];
-count = 1;
-}
-}
-result += to_string(count) + prev;
-return result;
+    if (s.empty())
+        return s;
+    string result;
+    char prev = s[0];
+    int count = 1;
+    for (int i = 1; i < s.size(); i++) {
+        if (prev == s[i]) {
+            count++;
+        } else {
+            result += to_string(count) + prev;
+            prev = s[i];
+            count = 1;
+        }
+    }
+    result += to_string(count) + prev;
+    return result;
 }
 
 int main() {
-string s = "aaaaabbbc";
-cout << compress(s) << endl;
-s = "c";
-cout << compress(s) << endl;
+    string s = "aaaaabbbc";
+    cout << compress(s) << endl;
+    s = "c";
+    cout << compress(s) << endl;
 }
 ```
 
@@ -3129,19 +3129,19 @@ For example, given `nums = [0, 1, 0, 3, 12]`, after calling your function, `nums
 using namespace std;
 
 void moveZeroes(vector<int> nums) {
-int j = 0, i = 0;
-for (; i < nums.size(); i++, j++) {
-if (nums[i] == 0) {
-while (i < nums.size()-1 && nums[i] == 0) {
-i++;
-}
-}
-nums[j] = nums[i];
-}
-while (j < i) {
-nums[j] = 0;
-j++;
-}
+    int j = 0, i = 0;
+    for (; i < nums.size(); i++, j++) {
+        if (nums[i] == 0) {
+            while (i < nums.size()-1 && nums[i] == 0) {
+                i++;
+            }
+        }
+        nums[j] = nums[i];
+    }
+    while (j < i) {
+        nums[j] = 0;
+        j++;
+    }
 }
 ```
 
@@ -3163,32 +3163,32 @@ Note:
 
 ```cpp
 string addStrings(string num1, string num2) {
-int i = 0;
-int carry = 0;
-string sum = """";
-while (i &lt; num1.size() || i &lt; num2.size()) {
-int a, b;
-// Convert both of the values to their integer representations
-if (i &lt; num1.size())
-a = (num1[num1.size() - 1 - i]) - '0';
-else
-a = 0;
-if (i &lt; num2.size())
-b = (num2[num2.size() - 1 - i]) - '0';
-else
-b = 0;
-// Check for the sum of the two values + the carry value
-sum = static_cast<char>((a + b + carry) % 10 + '0') + sum;
-if ((a + b + carry) &gt;= 10)
-carry = 1;
-else
-carry = 0;
-i++;
-}
-if (carry == 1) {
-sum = '1' + sum;
-}
-return sum;
+    int i = 0;
+    int carry = 0;
+    string sum = """";
+    while (i &lt; num1.size() || i &lt; num2.size()) {
+        int a, b;
+        // Convert both of the values to their integer representations
+        if (i &lt; num1.size())
+            a = (num1[num1.size() - 1 - i]) - '0';
+        else
+            a = 0;
+        if (i &lt; num2.size())
+            b = (num2[num2.size() - 1 - i]) - '0';
+        else
+            b = 0;
+        // Check for the sum of the two values + the carry value
+        sum = static_cast<char>((a + b + carry) % 10 + '0') + sum;
+        if ((a + b + carry) &gt;= 10)
+            carry = 1;
+        else
+            carry = 0;
+        i++;
+    }
+    if (carry == 1) {
+        sum = '1' + sum;
+    }
+    return sum;
 }
 ```
 
@@ -3225,33 +3225,33 @@ You may assume that the secret number and your friend's guess only contain digit
 ```cpp
 
 string getHint(string secret, string guess) {
-int len = secret.size();
-int bnum = 0, cnum = 0;    // bnum: number of bulls, cnum: number of cows
-vector<int> cnt1(10, 0), cnt2(10, 0);
-for (int i = 0; i < len; i++) {
-int n1 = secret[i] - '0', n2 = guess[i] - '0';
-if (n1 == n2) { 
-bnum++;
-} 
-else {
-if (cnt2[n1]) {
-cnum++;
-cnt2[n1]--;
-} 
-else { 
-cnt1[n1]++;
-}
+    int len = secret.size();
+    int bnum = 0, cnum = 0;    // bnum: number of bulls, cnum: number of cows
+    vector<int> cnt1(10, 0), cnt2(10, 0);
+    for (int i = 0; i < len; i++) {
+        int n1 = secret[i] - '0', n2 = guess[i] - '0';
+        if (n1 == n2) { 
+            bnum++;
+        } 
+        else {
+            if (cnt2[n1]) {
+                cnum++;
+                cnt2[n1]--;
+            } 
+            else { 
+                cnt1[n1]++;
+            }
 
-if (cnt1[n2]) {
-cnum++;
-cnt1[n2]--;
-} 
-else {
-cnt2[n2]++;
-}
-}
-}
-return to_string(bnum) + "A" + to_string(cnum) + "B";
+            if (cnt1[n2]) {
+                cnum++;
+                cnt1[n2]--;
+            } 
+            else {
+                cnt2[n2]++;
+            }
+        }
+    }
+    return to_string(bnum) + "A" + to_string(cnum) + "B";
 }
 
 
@@ -3339,37 +3339,37 @@ using namespace std;
 
 
 bool possiblePalindrome(string word) {
-char foundOdd = '\0';
-for (int i = 0; i < word.size(); i++) {
-int count = 0;  // number of instances of word[i]
-for (int j = 0; j < word.size(); j++) {
-if (word[i] == word[j])
-count++;
-}
-// If there is an even amount, then there should be a way to rearrange the
-// characters so that we can form a palindrome (since we can divide them 
-// and place each half on each side of our palindrome.
+    char foundOdd = '\0';
+    for (int i = 0; i < word.size(); i++) {
+        int count = 0;  // number of instances of word[i]
+        for (int j = 0; j < word.size(); j++) {
+            if (word[i] == word[j])
+                count++;
+        }
+        // If there is an even amount, then there should be a way to rearrange the
+        // characters so that we can form a palindrome (since we can divide them 
+        // and place each half on each side of our palindrome.
 
-// If there is an odd amount, then that is acceptable if word is of odd size 
-// (one character in the middle will have no matching pair) and there an odd 
-// amount occurs only once (only ONEcharacter has no matching pair).
+        // If there is an odd amount, then that is acceptable if word is of odd size 
+        // (one character in the middle will have no matching pair) and there an odd 
+        // amount occurs only once (only ONEcharacter has no matching pair).
 
-if (count % 2 == 1) {
-// count is odd so we have one unmatched pair
-if (word.size() % 2 == 1 && (foundOdd == '\0' || foundOdd == word[i])) {
-// word size is odd and we hadn't found an unmatched pair before (or 
-// we did, but for this letter), so it's okay
-foundOdd = word[i];
-continue;
-} else {
-// word size is even OR we already found an unmatched pair before. 
-// Either way, this doesn't work
-return false;
-}
-}
-}
+        if (count % 2 == 1) {
+            // count is odd so we have one unmatched pair
+            if (word.size() % 2 == 1 && (foundOdd == '\0' || foundOdd == word[i])) {
+                // word size is odd and we hadn't found an unmatched pair before (or 
+                // we did, but for this letter), so it's okay
+                foundOdd = word[i];
+                continue;
+            } else {
+                // word size is even OR we already found an unmatched pair before. 
+                // Either way, this doesn't work
+                return false;
+            }
+        }
+    }
 
-return true;  // We were able to check every letter successfully! We CAN form a palindrome!
+    return true;  // We were able to check every letter successfully! We CAN form a palindrome!
 }
 
 /* Closing thoughts... 
