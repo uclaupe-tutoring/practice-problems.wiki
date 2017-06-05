@@ -2,12 +2,12 @@
 
 *Contributed by Katie Luangkote*.
 
-This function takes as input a c-string containing a number and the number of characters in the array (not including 0 byte). It outputs an integer representation of that number.
+This function takes as input a C-string containing a number and the number of characters in the array (not including 0 byte). It outputs an integer representation of that number.
 
 #### Example
 
-Input: char number[] = [1, 2, 3, 4];
-Return: 1234
+Input: `char number[] = [1, 2, 3, 4];`
+Return: `1234`
 
 ```cpp
 int convertStringToInt(char number[], int len) {
@@ -28,7 +28,7 @@ int convertStringToInt(char number[], int len) {
 
 *Contributed by Rahul Salvi*.
 
-Most palindromes consider only one character at a time. A common example would be 'racecar'. Checking if a word is a palindrome like this is quite easy -- just check that the first character matches the last, the second character matches the second-to-last, and so on. However, lets define a palindrome to have an *order*, which is the number of characters to compare in a block. For example, 'racecar' has an order of 1. On the other hand, 'abcdcdab' is a palindrome of order 2, since the first 'ab' matches the 'ab' at the end, and the first 'cd' can be matched against the second 'cd'. For this problem, create a function 'isPalindrome' that takes three arguments in order: an input string (const char*), the length of the string (int), and the order to check (int). 'isPalindrome' should return true if the input string is a palindrome of the correct order, and false if it is not. You may assume that the string length will always be a multiple of the order.
+Most palindromes consider only one character at a time. A common example would be 'racecar'. Checking if a word is a palindrome like this is quite easy -- just check that the first character matches the last, the second character matches the second-to-last, and so on. However, lets define a palindrome to have an *order*, which is the number of characters to compare in a block. For example, 'racecar' has an order of 1. On the other hand, 'abcdcdab' is a palindrome of order 2, since the first 'ab' matches the 'ab' at the end, and the first 'cd' can be matched against the second 'cd'. For this problem, create a function `isPalindrome` that takes three arguments in order: an input string (`const char*`), the length of the string (`int`), and the order to check (`int`). `isPalindrome` should return `true` if the input string is a palindrome of the correct order, and `false` if it is not. You may assume that the string length will always be a multiple of the order.
 
 #### Example
 
@@ -60,7 +60,6 @@ bool isPalindrome(const char* str, int len, int order) {
     }
     return true;
 }
-
 ```
 
 ---
@@ -69,11 +68,12 @@ bool isPalindrome(const char* str, int len, int order) {
 
 *Contributed by Frank Fu*.
 
-Write a void function called multiplicationTable that takes two int arguments, rowMax and columnMax, in order to print out a rowMax by columnMax multiplication table. Output an error message instead of the table when either rowMax or columnMax that the user entered is negative. In addition, if rowMax or columnMax exceeds 9, set them to 9 and print out the table as if the user entered 9 as an input instead of the larger value. Make sure each column is separated by a tab, and each row starts at a new line. Also, be sure to write a main function that prompts the user to enter the number of rows (rowMax) and the number of columns (columnMax) before calling the multiplicationTable function in the main function to produce the output. 
+Write a void function called `multiplicationTable` that takes two int arguments, `rowMax` and `columnMax`, in order to print out a `rowMax` by `columnMax` multiplication table. Output an error message instead of the table when either `rowMax` or `columnMax` that the user entered is negative. In addition, if `rowMax` or `columnMax` exceeds 9, set them to 9 and print out the table as if the user entered 9 as an input instead of the larger value. Make sure each column is separated by a tab, and each row starts at a new line. Also, be sure to write a main function that prompts the user to enter the number of rows (`rowMax`) and the number of columns (`columnMax`) before calling the `multiplicationTable` function in the main function to produce the output. 
 
 #### Example
 
 Example 1:
+```
 Please enter the number of rows: 9
 Please enter the number of columns: 9
 1*1=1   2*1=2   3*1=3   4*1=4   5*1=5   6*1=6   7*1=7   8*1=8   9*1=9
@@ -85,8 +85,10 @@ Please enter the number of columns: 9
 1*7=7   2*7=14  3*7=21  4*7=28  5*7=35  6*7=42  7*7=49  8*7=56  9*7=63
 1*8=8   2*8=16  3*8=24  4*8=32  5*8=40  6*8=48  7*8=56  8*8=64  9*8=72
 1*9=9   2*9=18  3*9=27  4*9=36  5*9=45  6*9=54  7*9=63  8*9=72  9*9=81
+```
 
 Example 2:
+```
 Please enter the number of rows: 7
 Please enter the number of columns: 10
 Sorry, the maximum number of columns we can have is 9! (Note: This line/output is optional.)
@@ -97,16 +99,21 @@ Sorry, the maximum number of columns we can have is 9! (Note: This line/output i
 1*5=5   2*5=10  3*5=15  4*5=20  5*5=25  6*5=30  7*5=35  8*5=40  9*5=45
 1*6=6   2*6=12  3*6=18  4*6=24  5*6=30  6*6=36  7*6=42  8*6=48  9*6=54
 1*7=7   2*7=14  3*7=21  4*7=28  5*7=35  6*7=42  7*7=49  8*7=56  9*7=63
+```
 
 Example 3:
+```
 Please enter the number of rows: 0
 Please enter the number of columns: 0
 (Note: There is no output in this case!)
+```
 
 Example 4:
+```
 Please enter the number of rows: -2
 Please enter the number of columns: 1
 ERROR! We can't have negative rows or negative columns!
+```
 
 #### Solution
 
@@ -118,32 +125,32 @@ using namespace std;
 void multiplicationTable(int rowMax, int columnMax) {
   int i, j;
   if (rowMax < 0 || columnMax < 0) {
-      cout << ""ERROR! We can't have negative rows or negative columns! \n"";
+      cout << "ERROR! We can't have negative rows or negative columns! \n";
       return;
       }
 
   if (rowMax > 9) {
-      cout << ""Sorry, the maximum number of rows we can have is 9! \n"";
+      cout << "Sorry, the maximum number of rows we can have is 9! \n";
       rowMax = 9;
       }
 
   if (columnMax > 9) {
-      cout << ""Sorry, the maximum number of columns we can have is 9! \n"";
+      cout << "Sorry, the maximum number of columns we can have is 9! \n";
       columnMax = 9;
       }
 
   for (i = 1; i <= rowMax; i++) {
       for (j = 1; j <= columnMax; j++)
-          cout << j << ""*"" << i << ""="" << j*i << ""\t"";
-      cout << ""\n"";
+          cout << j << "*" << i << "=" << j*i << "\t";
+      cout << "\n";
       }
 }
 
 int main() {
   int r, c;
-  cout << ""Please enter the number of rows: "";
+  cout << "Please enter the number of rows: ";
   cin >> r;
-  cout << ""Please enter the number of columns: "";
+  cout << "Please enter the number of columns: ";
   cin >> c;
   multiplicationTable(r, c);
   return 0;
@@ -156,7 +163,7 @@ int main() {
 
 *Contributed by Jason Yee*.
 
-Write a function, countUniquePrimes, that accepts both an array of ints and the size of said array and returns the number of UNIQUE prime numbers in that array. You may assume that the passed size does not exceed the actual size of the array. Should, however, the parameters passed to the function be nonsensical (e.g. a negative integer passed for the array size) the function should return -1. It is recommended that you write two helper functions for this problem. 
+Write a function, `countUniquePrimes`, that accepts both an array of ints and the size of said array and returns the number of UNIQUE prime numbers in that array. You may assume that the passed size does not exceed the actual size of the array. Should, however, the parameters passed to the function be nonsensical (e.g. a negative integer passed for the array size) the function should return -1. It is recommended that you write two helper functions for this problem. 
 
 
 
@@ -217,11 +224,11 @@ bool isPrime(int num) {
 
 *Contributed by Ryan Lo*.
 
-#### Your job is to write a function called toInt() that takes a string containing only numerical characters
-#### as input and returns an integer of the actual number the string represents
+Your job is to write a function called toInt() that takes a string containing only numerical characters
+as input and returns an integer of the actual number the string represents
 
 
-#### For instance: toInt(""123"") should return the integer: 123
+For instance: `toInt("123")` should return the integer: 123
 
 
 ```cpp
@@ -241,14 +248,14 @@ int toInt(string s) {
 }
 
 int main() {
-    /*Write a function called ""toInt"" that converts a string consisting of only numerical 
+    /*Write a function called "toInt" that converts a string consisting of only numerical 
      characters to an integer and returns the result.
-     For instance: toInt(""123"") should return the integer: 123
+     For instance: toInt("123") should return the integer: 123
      */
     
-    assert(toInt(""123"") == 123);
-    assert(toInt(""921340"") == 921340);
-    cout << ""All cases worked!"" << endl;
+    assert(toInt("123") == 123);
+    assert(toInt("921340") == 921340);
+    cout << "All cases worked!" << endl;
 }
 
 ```
@@ -304,15 +311,19 @@ For the first output, `a` is initialized to be an array of size 10. In the next 
 For the second output, `s` is a pointer to a character array of size 5. Recall that characters in C++ are represented by integers, and that the integers used for the integer characters (e.g., '0', '1') are consecutive. This means that `s[3]-'0'` equals `'1'-'0'`, equals `1`. `t` is assigned to `&s[s[3]-'0']`, or `'&s[1]'`, so `t` is a pointer to the contents of `s[1]`. In the assignment `t[*(t+1)-'1']='\0'`, `*(t+1)` refers to `t[1]` or equivalently `s[2]`, with contents of `'3'`. `*(t+1)-'1'` is `'3'-'1'` is `2`, so `t[2]` is assigned the null character `'\0'`. When the c-string `s` is printed, characters up until the first `\0` are printed, so the resulting printout is `CS3`.
 
 For the third printout, without loss of generality, imagine that array `x` is stored starting at memory address 1000 and let the size of an `int` be 4. Then the array of int pointers `y` will have values `1016, 1012, 1008, 1004, 1000`. 
+```
 |index| 0  | 1  | 2  | 3  | 4  |
 |-----|----|----|----|----|----|
 |  x  | 1  | 2  | 3  | 4  | 5  |
 |  y  |1016|1012|1008|1004|1000|
+```
 `y[2]--` will update `y[2]` to `1004` (remember that in pointer arithmetic, pointers are increased or decreased by the size of the object to which they point). `x[2]++` will increment the contents of `x[2]` to `4`.  Going into the next line of code, the array contents are:
+```
 |index| 0  | 1  | 2  | 3  | 4  |
 |-----|----|----|----|----|----|
 |  x  | 1  | 2  | 4  | 4  | 5  |
 |  y  |1016|1012|1004|1004|1000|
+```
 `y[x[1]]` is easy to determine from the above table. `x[1]` is `2`, so `y[x[1]]` is `y[2]` is `1004`, the address where `x[1]` is stored. When this address is dereferenced and decremented, `x[1]` is updated to `1`. The final printout is therefore `11445`.
 
 ---
@@ -351,29 +362,28 @@ int main() {
 #### Solution
 
 Output:
+```
 4
 13 8 9 20 6
-
-
-
+```
 ---
 
 ### Duplicate Elements
 
-Yiyin Jin
+*Contributed by Yiyin Jin.*
 
 Given a sorted array, remove the duplicates in place such that each element appear only once and return the new length.
 Do not allocate extra space for another array, you must do this in place with constant memory.
 
 #### Example
 
-Given input array nums = [1,1,2],
-Your function should return length = 2, with the first two elements of nums being 1 and 2 respectively. It doesn't matter what you leave beyond the new length.
+Given input array `nums = [1,1,2]`,
+Your function should return `length` = 2, with the first two elements of nums being 1 and 2 respectively. It doesn't matter what you leave beyond the new length.
 
 #### Solution
 
-Since the array is already sorted, we can keep two pointers i and j, where i is the slow-runner while j is the fast-runner. As long as nums[i] = nums[j], we increment j to skip the duplicate.
-When we encounter nums[j]≠nums[i], the duplicate run has ended so we must copy its value to nums[i+1]. ii is then incremented and we repeat the same process again until jreaches the end of array.
+Since the array is already sorted, we can keep two pointers `i` and `j`, where `i` is the slow-runner while `j` is the fast-runner. As long as `nums[i] = nums[j]`, we increment `j` to skip the duplicate.
+When we encounter `nums[j]≠nums[i]`, the duplicate run has ended so we must copy its value to `nums[i+1]`. `ii` is then incremented and we repeat the same process again until `j` reaches the end of array.
 
 ```cpp
 public int removeDuplicates(int[] nums) {
@@ -439,7 +449,7 @@ string reverse(string s) {
 }
 
 string reverseRecursive(string s) {
-    // Base case: an empty string, or a string of size 1 is already ""reversed""
+    // Base case: an empty string, or a string of size 1 is already "reversed"
     if (s.size() == 0 || s.size() == 1) {
         return s;
     }
@@ -454,51 +464,22 @@ string reverseRecursive(string s) {
 
 ---
 
-### Function Overload Problem
-Jung Hyun Park
-#### Solution
- coolFunc(6, 7.0);  // What would this do? Wow! Function call will fail!
- This fails as the first param is an int and the 2nd param is a double. 
- This is an example of ambiguity for overloaded functions.
-
-```cpp
-int coolFunc(int a, int b) {
-  int temp = a*b;
-  if (temp < 0)
-    return temp*(-1);
-  return (-1)*temp;
-}
-
-double coolFunc(double a, double b) {
-  double temp = a*b;
-  if (temp < 0)
-    return temp*(-1);
-  return (-1)*temp;
-}
-
-int main() {
-  int whee = coolFunc(6, 7);   // this calls the first function since its parameters are ints
-  double wheez = coolFunc(6.0, 7.0);   // this calls the 2nd function since params are doubles
-}
-
-```
-
----
-
 ### Is Substring
 
 *Contributed by Jennifer Tan*.
 
-Write a function, isSubstring, that takes in two strings and returns true if one string is an exact substring (capitalization counts) of the other. The empty string is always a substring of another string.
+Write a function, `isSubstring`, that takes in two strings and returns `true` if one string is an exact substring (capitalization counts) of the other. The empty string is always a substring of another string.
 
 #### Example
 
+```
 input 1: 'apple', 'pineapple'
 output 1: true
-
+```
+```
 input 2: 'pineapple', 'Apple'
 output2: false
-
+```
 #### Solution
 
 ```cpp
@@ -513,7 +494,7 @@ bool isSubstring(string a, string b) {
         longer = a;
     }
     
-    if (shorter == """")
+    if (shorter == "")
         return true;
     
     int i = 0;
@@ -605,8 +586,8 @@ Given a three digit number, increment each of its digits and return the resultin
 
 #### Example
 
-incrementDigits(123) should return 234.
-incrementDigits(906) should return 1017.
+`incrementDigits(123)` should return 234.
+`incrementDigits(906)` should return 1017.
 
 #### Solution
 
@@ -637,15 +618,17 @@ int incrementDigits(int num) {
 
 *Contributed by Omar Ozgur*.
 
-Write a function ""zigZagSequence"" that takes an array of integers and its
-length, and tells if the array is in ""zig-zag"" form, such that
-n1 < n2 > n3 < n4 etc.
+Write a function `zigZagSequence` that takes an array of integers and its
+length, and tells if the array is in "zig-zag" form, such that
+`n1 < n2 > n3 < n4` etc.
 
 #### Example
 
+```
 int b[6] = {1, 3, -5, 4, 1, 0};
 zigZagSequence(b, 5) => true
 zigZagSequence(b, 6) => false
+```
 
 #### Solution
 
@@ -741,9 +724,10 @@ more than once. Width and height of array will also be given as parameters.
 
 #### Example
 
-Input: nums = { {1, 1, 2, 3}, {3, 3, 100, 100}, {101, 101, 102, 103} }
-(height = 3, width = 4)
-Output: func(nums, height, width) = 4
+Input: `nums = { {1, 1, 2, 3}, {3, 3, 100, 100}, {101, 101, 102, 103} }`
+`(height = 3, width = 4)`
+
+Output: `func(nums, height, width) = 4`
 
 #### Solution
 
@@ -782,15 +766,15 @@ int countDups(int ** arr, int height, int width) {
 
 ---
 
-### rotate string s to the right k times
+### Rotate string s to the right k times
 
 *Contributed by Yi Peng*
 
 #### Example
 
-rotate(""abcde"",1) returns ""eabcd"".
-rotate(""abcde"",2) returns ""deabc"".
-rotate(""abcde"",3) returns ""cdeab"".
+`rotate("abcde",1)` returns `"eabcd"`.
+`rotate("abcde",2)` returns `"deabc"`.
+`rotate("abcde",3)` returns `"cdeab"`.
 
 #### Solution
 
@@ -834,39 +818,36 @@ int main() {
 #### Solution
 After calling mystery:
 In main:
-a:1 b:2 c:3
+`a:1 b:2 c:3`
 In mystery:
-&a:b b:3 &c:a
+`&a:b b:3 &c:a`
 
-After the line:a = b + c;
+After the line: `a = b + c;`
 In main:
-a:1 b:4 c:3
+`a:1 b:4 c:3`
 In mystery:
-&a:b b:3 &c:a
+`&a:b b:3 &c:a`
 
-After the line:b = a + c;
+After the line: `b = a + c;`
 In main:
-a:1 b:4 c:3
+`a:1 b:4 c:3`
 In mystery:
-&a:b b:5 &c:a
+`&a:b b:5 &c:a`
 
-After the line:c = a + b;
+After the line: `c = a + b;`
 In main:
-a:9 b:4 c:3
+`a:9 b:4 c:3`
 In mystery:
-&a:b b:5 &c:a
+`&a:b b:5 &c:a`
 
 After mystery returns:
 In main:
-a:9 b:4 c:3
+`a:9 b:4 c:3`
 
 Output:
-9 4 3
-
-9 4 3
+`9 4 3`
 
 ---
-
 ### People Problems
 
 *Contributed by Jeffrey Jiang*.
@@ -879,37 +860,33 @@ Consider the following code:
 using namespace std;
 
 class Name {
- public:
+  public:
     Name(string first, string last) {
         m_first = first;
 	    m_last = last;
     }
- private:
+  private:
     string m_first;
     string m_last;
 }
 
 class Person {
- public:
+  public:
     Person(string first, string last, int age, Person best_friend) {
         m_name(first, last);
 	    m_age = age;
 	    m_bestie = best_friend;
     }
- private:
+  private:
     Name m_name;
     int m_age;
     Person m_bestie;
 }
 ```
 
-a. Does this code compile? If not, change the code so that it does compile.
+a. Does this code compile? If not, change the code so that it does compile.  
 
-Assume that the code has been changed as you changed it in part a.
-
-b. Let's say that John Smith, who is age 20, has David Smallberg as his best friend. 
-   Assume that `Person a` contains John Smith's information. 
-   Write the code that can retrieve the first name of David Smallberg's best friend, assuming that everything is pre-defined (nothing null or missing)
+b. Let's say that John Smith, who is age 20, has David Smallberg as his best friend, and `Person a` contains John Smith's information. Write the code that can retrieve the first name of David Smallberg's best friend, assuming that everything is defined (nothing null or missing) and all fields are made public.
 
 c. Does Person need a non-default destructor to avoid memory leaks? 
 					      
@@ -924,12 +901,12 @@ a. Here is the full code that is required to have it compile. Of course there ar
 using namespace std;
 
 class Name {
- public: 
+  public: 
     Name(string first, string last) {
         m_first = first;
         m_last = last;
     }
- private: 
+  private: 
     string m_first; 
     string m_last; 
 };
@@ -944,16 +921,14 @@ class Person {
     Person* m_bestie; 
 };
 ```
-List of errors in the problem code: 
+a. List of errors in the problem code: 
     1. Missing semicolons at the end of the class declaration. 
     2. Since Name has no default constructor, we must have m_name defined in a initializer list. 
     3. Person cannot be a member of its own definition. However, we can have a pointer to Person declared. 
 
-b. `((a.m_bestie)->m_bestie)->first`
+b. `((a.m_bestie)->m_bestie)->m_first`
 
-c. No. Since no pointer is dynamically allocated in Person, but only passed, there is no need to destruct this class by removing a pointer. 
-
-One additional point to bring up is that given this strict definition, there must be one Person with NULL as a best friend, since we don't have a way of setting it after construction. 
+c. No. Since no pointer is dynamically allocated in Person, but only passed, there is no need to destruct this class by deleting a pointer. One additional point to bring up is that given this strict definition, there must be one Person with NULL as a best friend, since we don't have a way of setting it after construction. 
 
 ---
 
@@ -961,27 +936,28 @@ One additional point to bring up is that given this strict definition, there mus
 
 *Contributed by Prathyush Katukojwala*.
 
-String str contains an integer in string form.
-Convert it to an integer without using stoi or any equivalent function.
+`String str` contains an integer in string form.
+Convert it to an integer without using the standard library `stoi` or any equivalent library function.
 
 #### Example
 
-int out = stoi(""150"");
-//out will contain the integer 150
+```cpp
+int out = stoi("150");
+// out will contain the integer 150
+```
 
 #### Solution
 
 ```cpp
 // str contains only an integer in string form and nothing else
 int stoi(string str) {
-  int num = 0;
-  for (int i = 0; i < str.size(); i++) {
-      num *= 10;  // shift all digits to the left one place
-      num += str[i] - '0';  // add the latest number
-  }
-  return num;
+    int num = 0;
+    for (int i = 0; i < str.size(); i++) {
+        num *= 10;  // shift all digits to the left one place
+        num += str[i] - '0';  // add the latest number
+    }
+    return num;
 }
-
 ```
 
 ---
@@ -994,35 +970,35 @@ Write a function that takes a string argument and returns the length of the long
 
 #### Example
 
-The string ""abcdef"" should return 1.
-The string ""abbccdef"" should return 2.
-The string ""aaabbcdeff"" should return 3.
-The string ""abbbcccdddd"" should return 4.
+The string "abcdef" should return 1.
+The string "abbccdef" should return 2.
+The string "aaabbcdeff" should return 3.
+The string "abbbcccdddd" should return 4.
 
 #### Solution
 
 
 ```cpp
 int longest_repeating_substr(string mystr) {
-  int currlen = 1;
-  int maxlen = 0;
-  if (mystr.size() < 1) {
-    return 0;
-  }
-  char curr = mystr[0];
-  for (int i = 1; i < mystr.size(); i++) {
-    if (mystr[i] == curr) {
-      currlen++;
-    } else {
-      if (currlen > maxlen)
-       maxlen = currlen;
-      currlen = 1;
-      curr = mystr[i];
+    int currlen = 1;
+    int maxlen = 0;
+    if (mystr.size() < 1) {
+        return 0;
     }
-  }
-  return maxlen;
+    char curr = mystr[0];
+    for (int i = 1; i < mystr.size(); i++) {
+        if (mystr[i] == curr) {
+            currlen++;
+        } 
+        else {
+            if (currlen > maxlen)
+                maxlen = currlen;
+            currlen = 1;
+            curr = mystr[i];
+        }
+    }
+    return maxlen;
 }
-
 ```
 
 ---
@@ -1031,15 +1007,14 @@ int longest_repeating_substr(string mystr) {
 
 *Contributed by Hongyi Zhang*.
 
-Given a string, rotate the string to the right by k steps. (i.e. `abc`, 1 -> `cab`).
-Also think of a solution to do this without using an additional array!
+Given a string, rotate the string to the right by k steps (e.g., `("abc", 1)` → `"cab"`). Think of a solution to do this without using an additional array!
 
 #### Example
 ```
-(""abcdef"",3) -> (""defabc"")
-(""defabc"",6) -> (""defabc"")
-(""defabc"",1) -> (""efabcd"")
-(""efabcd"",5) -> (""defabc"")
+("abcdef", 3) -> ("defabc")
+("defabc", 6) -> ("defabc")
+("defabc", 1) -> ("efabcd")
+("efabcd", 5) -> ("defabc")
 ```
 
 #### Solution
@@ -1054,62 +1029,62 @@ using namespace std;
 
 // using O(n) additional space
 void rotateString(string* str, int k) {
-  string shift = """";
-  // temporarily store values to be shifted
-  int ka = k % str->size();
-  for (int i = 0; i < ka; i++) {
-    shift += (*str)[i];
-  }
+    string shift = """";
+    // temporarily store values to be shifted
+    int ka = k % str->size();
+    for (int i = 0; i < ka; i++) {
+        shift += (*str)[i];
+    }
 
-  // rotate the rest of the string
-  for (int i = 0; i < str->size() - ka; i++) {
-    (*str)[i] = (*str)[i + ka];
-  }
+    // rotate the rest of the string
+    for (int i = 0; i < str->size() - ka; i++) {
+        (*str)[i] = (*str)[i + ka];
+    }
 
-  // append our stored values
-  for (int i = 0; i < shift.size(); i++) {
-    (*str)[str->size() - ka + i] = shift[i];
-  }
+    // append our stored values
+    for (int i = 0; i < shift.size(); i++) {
+        (*str)[str->size() - ka + i] = shift[i];
+    }
 }
 
 // How about doing this in place? :)
 void rotateStringInPlace(string* str, int k) {
-  // str.begin() is a pointer to the first element
-  // str.end() is a pointer to the first element past the last element (i.e. str[str.size()])
-  // This is just how the C++ standard library works!
-  // Try implementing your own reverse function - `reverse(string& str, int start, int end)`
-  int ka = k % str->length();
-  // flip the entire string
-  // abcd -> dcba
-  reverse(str->begin(), str->end());
-  // flip the last k characters
-  // dcba -> dcab
-  reverse(str->end() - ka, str->end());
-  // flip the rest of the string
-  // dcab -> cdab
-  reverse(str->begin(), str->end() - ka);
-  // think about why this works! :)
+    // str.begin() is a pointer to the first element
+    // str.end() is a pointer to the first element past the last element (i.e. str[str.size()])
+    // This is just how the C++ standard library works!
+    // Try implementing your own reverse function - `reverse(string& str, int start, int end)`
+    int ka = k % str->length();
+    // flip the entire string
+    // abcd -> dcba
+    reverse(str->begin(), str->end());
+    // flip the last k characters
+    // dcba -> dcab
+    reverse(str->end() - ka, str->end());
+    // flip the rest of the string
+    // dcab -> cdab
+    reverse(str->begin(), str->end() - ka);
+    // think about why this works! :)
 }
 
 int main() {
-  string test = ""abcdef"";
-  rotateString(&test, 3);
-  assert(test == ""defabc"");
-  rotateString(&test, 6);
-  assert(test == ""defabc"");
-  rotateString(&test, 1);
-  assert(test == ""efabcd"");
-  rotateString(&test, 5);
-  assert(test == ""defabc"");
-  test = ""abcdef"";
-  rotateStringInPlace(&test, 3);
-  assert(test == ""defabc"");
-  rotateStringInPlace(&test, 6);
-  assert(test == ""defabc"");
-  rotateStringInPlace(&test, 1);
-  assert(test == ""efabcd"");
-  rotateStringInPlace(&test, 5);
-  assert(test == ""defabc"");
+    string test = "abcdef";
+    rotateString(&test, 3);
+    assert(test == "defabc");
+    rotateString(&test, 6);
+    assert(test == "defabc");
+    rotateString(&test, 1);
+    assert(test == "efabcd");
+    rotateString(&test, 5);
+    assert(test == "defabc");
+    test = "abcdef";
+    rotateStringInPlace(&test, 3);
+    assert(test == "defabc");
+    rotateStringInPlace(&test, 6);
+    assert(test == "defabc");
+    rotateStringInPlace(&test, 1);
+    assert(test == "efabcd");
+    rotateStringInPlace(&test, 5);
+    assert(test == "defabc");
 }
 
 ```
@@ -1126,16 +1101,16 @@ within the array that are equivalent. If there are no equivalent integers, retur
 You do not have to worry about being passed any invalid arguments such as a negative size
 argument.
 
-Function declaration: `int sumOfIndexes(int arr[], int size)`
+Function signature: `int sumOfIndexes(int arr[], int size)`
 
 #### Example
 
-`
+```
 int nums[5] = {1, 2, 3, 3, 2};
 int x = sumOfIndexes(nums, 5);
 // x = 5 because nums[1] = 2, nums[4] = 2,
 // therefore 1 + 4 = 5
-`
+```
 
 #### Solution
 
@@ -1152,7 +1127,6 @@ int sumOfIndexes(int arr[], int size) {
     }
     return -1;
 }
-
 ```
 
 ---
@@ -1161,21 +1135,25 @@ int sumOfIndexes(int arr[], int size) {
 
 *Contributed by Jeremiah Fan*.
 
-Given an integer, write a function that prints out its digits in
-reverse order. Make sure that negative signs are preserved.
-Function signature: void printReverse(int num);
+Given an integer, write a function that prints out its digits in reverse order. Make sure that negative signs are preserved.
+
+Function signature: `void printReverse(int num);`
 
 #### Example
 
-printReverse(500)  ==> 005
-printReverse(-436) ==> -634
-printReverse(0)	   ==> 0
-printReverse(0010) ==> 01
+```
+printReverse(500)  -> 005
+printReverse(-436) -> -634
+printReverse(0)	   -> 0
+printReverse(0010) -> 01
+```
 
 #### Solution
 
 ```cpp
 #include <iostream>
+using namespace std;
+
 void printReverse(int num) {
     if (num == 0) {
         cout << num << endl;
@@ -1201,7 +1179,7 @@ void printReverse(int num) {
 
 *Contributed by Adam Romayor*.
 
-Write a function romanToInt that takes a single string of roman numerals as input 
+Write a function `romanToInt` that takes a single string of roman numerals as input 
 and returns the corresponding integer value. If the input is invalid return -1.
 
 Roman Numerals and their values:
@@ -1213,76 +1191,77 @@ C = 100
 D = 500
 M = 1000
 
-`int romanToInt (string s);`
+Function signature: `int romanToInt (string s);`
 
 
 #### Example
 
-romanToInt(""X"") should return 10.
-romanToInt(""IV"") should return 4.
-romanToInt(""LDDMXIII"") should return 963.
-romantToInt(""wrong"") should return -1
+```
+romanToInt("X")        -> 1
+romanToInt("IV")       -> 4
+romanToInt("LDDMXIII") -> 963
+romantToInt("wrong")   -> -1
+```
 
 #### Solution
 
 This solution maintains the value of the previous Roman Numeral. That way,
 if the previous roman numeral is less than the current one, subtract off 
-2*prev. We multiply prev by 2 before subtracting, since we have already added the
+`2*prev`. We multiply `prev` by 2 before subtracting, since we have already added the
 previous roman numeral and must account for that.
 
 ```cpp
 int romanToInt(string s) {
-        int size = s.length();
-        int sum = 0;
-        int prev = 0;
-        for (int i = 0; i < size; i++) {
-            switch (s[i]) {
-            case 'M':
-                sum += 1000;
-                if (prev < 1000)
-                    sum -= 2*prev;
-                prev = 1000;
-                break;
-            case 'D':
-                sum += 500;
-                if (prev < 500)
-                    sum -= 2*prev;
-                prev = 500;
-                break;
-            case 'C':
-                sum += 100;
-                if (prev < 100)
-                    sum -= 2*prev;
-                prev = 100;
-                break;
-            case 'L':
-                sum += 50;
-                if (prev < 50)
-                    sum -= 2*prev;
-                prev = 50;
-                break;
-            case 'X':
-                sum += 10;
-                if (prev < 10)
-                    sum -= 2*prev;
-                prev = 10;
-                break;
-            case 'V':
-                sum += 5;
-                if (prev < 5)
-                    sum -= 2*prev;
-                prev = 5;
-                break;
-            case 'I':
-                sum += 1;
-                prev = 1;
-                break;
-            default:
-                return -1;
-            }
-        }
-        return sum;
-    }
+	int sum = 0;
+	int prev = 0;
+	for (int i = 0; i < size; i++) {
+		switch (s[i]) {
+		case 'M':
+			sum += 1000;
+			if (prev < 1000)
+				sum -= 2*prev;
+			prev = 1000;
+			break;
+		case 'D':
+			sum += 500;
+			if (prev < 500)
+				sum -= 2*prev;
+			prev = 500;
+			break;
+		case 'C':
+			sum += 100;
+			if (prev < 100)
+				sum -= 2*prev;
+			prev = 100;
+			break;
+		case 'L':
+			sum += 50;
+			if (prev < 50)
+				sum -= 2*prev;
+			prev = 50;
+			break;
+		case 'X':
+			sum += 10;
+			if (prev < 10)
+				sum -= 2*prev;
+			prev = 10;
+			break;
+		case 'V':
+			sum += 5;
+			if (prev < 5)
+				sum -= 2*prev;
+			prev = 5;
+			break;
+		case 'I':
+			sum += 1;
+			prev = 1;
+			break;
+		default:
+			return -1;
+		}
+	}
+	return sum;
+}
 ```
 
 ---
@@ -1291,8 +1270,7 @@ int romanToInt(string s) {
 
 *Contributed by Ramya Satish*.
 
-Given an array, return whether the array is sorted in ascending order and update the values at the pointers pointing to the min and max.
-You may assume that the array will not be of a size less than or equal to zero, and that min and max are not null pointers.
+Given an array, return whether the array is sorted in ascending order and update the values at the pointers pointing to the min and max. You may assume that the array will not be of a size less than or equal to zero, and that min and max are not null pointers.
 
 #### Solution
 
@@ -1303,13 +1281,13 @@ bool inOrder(int arr[], int size, int  *min, int *max) {
     bool order = true;
     for (int i = 1; i < size; i++) {
         if (arr[i] < tempMin) {
-          tempMin = arr[i];
+            tempMin = arr[i];
         }
         if (arr[i] > tempMax) {
-          tempMax = arr[i];
+            tempMax = arr[i];
         }
         if (arr[i] < arr[i - 1]) {
-          order = false;
+            order = false;
         }
     }
     *min = tempMin;
@@ -1361,9 +1339,11 @@ Mystery returns log2(n) rounded down to the nearest integer.
 Contributed by: Matt Fabius
 
 Create a program that checks the strength of a user entered password. If the password contains a letter, a digit, and a special character and is longer than 8 characters, it is considered strong.
-Bonus: Take in a username and verifying that the password doesn't contain the username as well.
 
-#### Example of a good password: MargaretThatcheris110%cool
+Bonus: Take in a username and verify that the password doesn't contain the username as well.
+
+#### Example 
+A good password: `MargaretThatcheris110%cool`
 
 #### Solution
 
@@ -1381,7 +1361,7 @@ int main() {
     bool containsLetter = false;
     bool containsSpecial = false;
     string password;
-    cin >> password;
+    getline(cin, password);
     
     for (int i = 0; i < password.length(); i++) {
         if (isalpha(password[i]))
@@ -1393,7 +1373,7 @@ int main() {
     }
     
     if (containsDigit && containsLetter && containsSpecial && password.length() > 8)
-        cout << ""Good password"" <<endl;
+        cout << "Good password" <<endl;
 }
 
 ```
@@ -1404,11 +1384,11 @@ int main() {
 
 *Contributed by Michael Li*.
 
-Given a C string, replace multiple consecutive whitespace characters with only one space character. Also, delete leading and ending whitespace. Do this in-place, i.e., don't use an extra array.
+Given a C string, replace multiple consecutive whitespace characters with only one space character. Also, delete leading and ending whitespace. Do this in-place—i.e., don't use an extra array.
 
 #### Example
 
-If the input is ""  Hello world,  it's  C++!  "", the array should be changed to ""Hello world, it's C++!""
+If the input is `"  Hello world,  it's  C++!  "`, the array should be changed to `"Hello world, it's C++!"`.
 
 #### Solution
 
@@ -1455,74 +1435,72 @@ void trim(char* s) {
 
 *Contributed by Aniqa Kamal*.
 
-Write a function to find an element in a sorted array that has been rotated 
-by some integer value. 
-Return the index of the element and -1 if the element is not in the array.
+Write a function to find an element in a sorted array that has been rotated by some integer value. Return the index of the element and -1 if the element is not in the array.
 
 #### Example
 
-Input: arr = [3, 5, 6, 0, 2], key = 0
+Input: `arr = [3, 5, 6, 0, 2], key = 0`
 Output: 3
 
 #### Solution
 
 ```cpp 
 int findPivot(int arr[], int start, int end) {
-  if (start == end)
-    return start;
-  if (start > end)
-    return -1;
-  int mid = (start + end) / 2;
-  if (mid < end && arr[mid] > arr[mid+1])
-    return mid;
-  if (mid > start && arr[mid] < arr[mid-1])
-    return mid-1;
-  if (arr[start] >= arr[mid])
-    return findPivot(arr, start, mid-1);
-  return findPivot(arr, mid+1, end);
+    if (start == end)
+        return start;
+    if (start > end)
+        return -1;
+    int mid = (start + end) / 2;
+    if (mid < end && arr[mid] > arr[mid+1])
+        return mid;
+    if (mid > start && arr[mid] < arr[mid-1])
+        return mid-1;
+    if (arr[start] >= arr[mid])
+        return findPivot(arr, start, mid-1);
+    return findPivot(arr, mid+1, end);
 }
 
 int binarySearch(int arr[], int start, int end, int key) {
-  if (low > end)
-    return -1;
-  int mid = (end + start) / 2;
-  if (arr[mid] == key)
-    return mid;
-  if (arr[mid] > key)
-    return binarySearch(arr, start, mid-1, key);
-  return binarySearch(arr, mid+1, end, key);
+    if (start > end)
+        return -1;
+    int mid = (end + start) / 2;
+    if (arr[mid] == key)
+        return mid;
+    if (arr[mid] > key)
+        return binarySearch(arr, start, mid-1, key);
+    return binarySearch(arr, mid+1, end, key);
 }
 
 int pivotedBinarySearch(int arr[], int n, int key) {
-  int pivot = findPivot(arr, 0, n-1);
-  if (pivot == -1)
-    return binarySearch(arr, 0, n-1, key);
-  if (arr[pivot] == key)
-    return pivot;
-  if (arr[0] <= key)
-    return binarySearch(arr, 0, pivot-1, key);
-  return binarySearch(arr, pivot+1, n-1, key);
+    int pivot = findPivot(arr, 0, n-1);
+    if (pivot == -1)
+        return binarySearch(arr, 0, n-1, key);
+    if (arr[pivot] == key)
+        return pivot;
+    if (arr[0] <= key)
+        return binarySearch(arr, 0, pivot-1, key);
+    return binarySearch(arr, pivot+1, n-1, key);
 }
 
 struct Node {
-  int val;
-  Node* left, right;
+    int val;
+    Node* left, *right;
 };
 
 // Find the lowest common ancestor to two nodes in a binary tree. 
 Node* findLowestCommonAncestor(Node* root, Node* a, Node* b) {
-  if (!root || !a || !b)
-    return NULL;
-  if (a->val == root->val || b->val == root->val)
-    return root;
-  Node* left = findLowestCommonAncestor(root->left, a, b);
-  Node* right = findLowestCommon(root->right, a, b);
-  
-  if (left && right)
-    return root;
-  else if (left)
-    return left;
-  return right;
+    if (!root || !a || !b)
+        return nullptr;
+    if (a->val == root->val || b->val == root->val)
+        return root;
+    Node* left = findLowestCommonAncestor(root->left, a, b);
+    Node* right = findLowestCommonAncestor(root->right, a, b);
+
+    if (left && right)
+        return root;
+    else if (left)
+        return left;
+    return right;
 }
 ```
 
@@ -1534,8 +1512,7 @@ Node* findLowestCommonAncestor(Node* root, Node* a, Node* b) {
 
 What is the output of the following program?
 ```cpp
-
-#include<iostream>
+#include <iostream>
 using namespace std;
 
 int x = 5;
@@ -1548,35 +1525,30 @@ int main() {
     f() = 10;
     cout << x;
 }
-
 ```
-A - 5
-
-B - Address of ‘x’
-
-C - Compile error
-
-D - 10
-
-E - None of the above
+A. 5
+B. Address of ‘x’
+C. Compile error
+D. 10
+E. None of the above
 
 
 #### Solution
 
-A function can return reference, hence it can appear on the left hand side of the assignment operator.
+D. f returns a reference, hence it can appear on the left hand side of the assignment operator.
 
 
 ---
 ### IsAlternation
 
-*Brendon Daugherty*.
+*Contributed by Brendon Daugherty*.
 
 
-Without creating any local variables, and only iterating over the array once, write a function `is_alternation` that has the following signature, taking two `char*` pointers as parameters and returning a `Boolean` value. The function `is_alternation` should return true if and only if the given c-string alternates between two characters. Iterate through the c-string using only pointers, without using array index access syntax ie `[ ]`.
+Without creating any local variables, and only iterating over the array once, write a function `is_alternation` that has the following signature, taking two `char*` pointers as parameters and returning a `bool` value. The function `is_alternation` should return true if and only if the given c-string alternates between two characters. Iterate through the c-string using only pointers, without using array index access syntax (`[ ]`).
 
-`bool is_alternation(char *startOfWord, char* endOfWord);`
+`bool is_alternation(char* startOfWord, char* endOfWord);`
 
-You may assume that all c-strings end in the null byte `/0`, and that `startOfWord` and `endOfWord` do in fact exist, and also point to the same string of interest.
+You may assume that all C strings end in the null byte `/0`, and that `startOfWord` and `endOfWord` do in fact exist, and also point to the same string of interest.
 
 #### Example
 
@@ -1585,57 +1557,55 @@ The following code should output the string “All Good Fam”, without any erro
 ```cpp
 int main()
 {
-    char h [6]  = ""H"";
-    char haha [5]  = ""haha"";
-    char hahah [6] = ""hahah"";
-    char ha [3] = ""ha"";
-    
+    char h[6] = "H";
+    char haha[5] = "haha";
+    char hahah[6] = "hahah";
+    char ha[3] = "ha";
   
     assert(is_alternation(haha, haha+5));
     assert(is_alternation(hahah, hahah + 6));
     assert(is_alternation(ha, ha + 3));
     assert(!is_alternation(h, h + 1));
     
-    std::cout << ""All Good Fam"" << std::endl;
+    std::cout << "All Good Fam" << std::endl;
 }
 ```
 #### Solution
 
 ```cpp
 bool is_alternation(char *startOfWord, char* endOfWord) {
-  // This protects against null pointers
-  if ( !startOfWord || !endOfWord )
-    return false;
-    
-  // You can use pointer arithmetic to get the size of your word!
-  if ( endOfWord - startOfWord < 2 ) {
-      return false;
-    }
-  
-  // Because we no longer need the pointer to the end of the word, we can use endOfWord
-  // to iterate through our string!
-  endOfWord = startOfWord;
-    
-  // All c-strings end in the nullbyte
-  while ( *endOfWord != '\0' ) {
-      // If the current char we look at is 
-      // odd, check to see if it is the same as the second letter of
-      // the string
-      if ( ( (endOfWord - startOfWord) % 2 ) && *endOfWord != *(startOfWord + 1) )
-      return false;
+    // This protects against null pointers
+    if ( !startOfWord || !endOfWord )
+        return false;
         
-      // If the current char we look at is even,
-      // check to see if it is the same as the first letter of
-      // the string
-      else if ( (!(endOfWord - startOfWord) %2) && *endOfWord != *(startOfWord) )
-      return false;   
-      // Don't forget to increment!
-      endOfWord += 1;
-    }
-  // Return true, if none of our tests came back false.
-  return true;
+    // You can use pointer arithmetic to get the size of your word!
+    if ( endOfWord - startOfWord < 2 ) {
+            return false;
+        }
+    
+    // Because we no longer need the pointer to the end of the word, we can use endOfWord
+    // to iterate through our string!
+    endOfWord = startOfWord;
+        
+    // All c-strings end in the nullbyte
+    while ( *endOfWord != '\0' ) {
+            // If the current char we look at is 
+            // odd, check to see if it is the same as the second letter of
+            // the string
+            if ( ( (endOfWord - startOfWord) % 2 ) && *endOfWord != *(startOfWord + 1) )
+            return false;
+                
+            // If the current char we look at is even,
+            // check to see if it is the same as the first letter of
+            // the string
+            else if ( (!(endOfWord - startOfWord) %2) && *endOfWord != *(startOfWord) )
+            return false;     
+            // Don't forget to increment!
+            endOfWord += 1;
+        }
+    // Return true, if none of our tests came back false.
+    return true;
 }
-
 ```
 
 ---
@@ -1644,13 +1614,46 @@ bool is_alternation(char *startOfWord, char* endOfWord) {
 
 *Contributed by Tyler Carson*.
 
+Using what you know about overloaded functions, interpret function main() below.  Transcribe what is printed to the console by main().
+```cpp
+#include <iostream>
 
-Using what you know about overloaded functions,
-interpret function main() below.  Transcribe 
-what is printen to the console by main().
+int foo() {
+    std::cout << "foo: void" << std::endl; 
+    return 3;
+}
 
+int foo(int x) {
+    if (x < 0) {
+        std::cout << "foo: " << x << " squared" << std::endl;
+        return x*x;
+    } else {
+        std::cout << "foo: " << x << " + 1" << std::endl;
+        return x+1;
+    }
+}
 
+void bar() {
+    std::cout << "bar: void" << std::endl;
+}
+
+void bar(int x) {
+    while (x > 0) {
+        std::cout << "bar: " << x << std::endl;
+        x--;
+    }
+}
+
+int main() {
+    int x = 2, y = -1;
+    bar();
+    bar(x);
+    foo(y);
+    bar(foo());
+}
+```
 #### Solution
+```
 bar: void
 bar: 2
 bar: 1
@@ -1659,48 +1662,9 @@ foo: void
 bar: 3
 bar: 2
 bar: 1
-
-
-```cpp
-#include <iostream>
-
-int foo() {
-  std::cout << ""foo: void"" << std::endl; 
-  return 3;
-}
-
-int foo(int x) {
-  if (x < 0) {
-    std::cout << ""foo: "" << x << "" squared"" << std::endl;
-    return x*x;
-  } else {
-    std::cout << ""foo: "" << x << "" + 1"" << std::endl;
-    return x+1;
-  }
-}
-
-void bar() {
-  std::cout << ""bar: void"" << std::endl;
-}
-
-void bar(int x) {
-  while (x > 0) {
-    std::cout << ""bar: "" << x << std::endl;
-    x--;
-  }
-}
-
-int main() {
-  int x = 2, y = -1;
-  bar();
-  bar(x);
-  foo(y);
-  bar(foo());
-}
 ```
 
 ---
-
 ### Find Index of First Repeated Element
 
 *Contributed by Xiaoxu Wu*.
@@ -1710,11 +1674,11 @@ will be at least one duplicate element in the array.
 
 #### Example
 
-Input: int arr[] = {1, 2, 3, 2, 4}; int size = 5; 
-Output: 3
+Input: `int arr[] = {1, 2, 3, 2, 4}; int size = 5;` 
+Output: `3`
 
-Intput: int arr[] = {1, 2, 3, 7, 0, 2, 7, 3, 1}; int size = 9;
-Output: 5
+Intput: `int arr[] = {1, 2, 3, 7, 0, 2, 7, 3, 1}; int size = 9;`
+Output: `5`
 
 #### Solution
 
@@ -1778,7 +1742,7 @@ float pow(float x, int y) {
 
 *Contributed by Kelvin Wong*.
 
-After this program is run, what is inside the array foo?
+After this program is run, what is inside the array `foo`?
 
 'int main() {
     int foo[10];
@@ -1862,7 +1826,7 @@ int numUnique(int a[]) {
 
 *Contributed by Michael Evangelista*.
 
-Write a function that takes an array of integers and orders the first *n* elements so that all even numbers are found before all odd numbers. Assume all arrays will have at most 20 elements.
+Write a function that takes an array of integers and orders the first `n` elements so that all even numbers are found before all odd numbers. Assume all arrays will have at most 20 elements.
 
 #### Example
 
@@ -1910,7 +1874,7 @@ void arraySort(int arr[], int nElements) {
 
 *Contributed by Xueyang Feng*.
 
-Write a function rotate that takes in a string s and “rotates” the string to the right k times.
+Write a function rotate that takes in a string `s` and “rotates” the string to the right `k` times.
 
 #### Example
 
@@ -1925,7 +1889,7 @@ rotate(“abcde”, 7) returns “deabc”
 ```cpp
 #include <iostream>
 #include <string>
-using namespace std
+using namespace std;
 
 string rotate(string s, int k) {
   if (k < 0 || s.empty())
@@ -1936,11 +1900,11 @@ string rotate(string s, int k) {
 }
 
 int main() {
-  string s = ""abcde"";
+  string s = "abcde";
   rotate(s, 1);
-  string s2 = ""eabcd"";
+  string s2 = "eabcd";
   if (s == s2)
-  cout << ""good"";
+  cout << "good";
 }
 
 ```
@@ -1975,8 +1939,8 @@ void chef(string &s1, string s2) {
 }
 
 int main() {
-    string s1 = ""smoburger"";
-    string s2 = ""nachoburger"";
+    string s1 = "smoburger";
+    string s2 = "nachoburger";
     chef(s1, s2);
     cout << s1 << endl << s2; 
 }
@@ -2005,23 +1969,23 @@ The student should also understand the meaning of *%* (mod), this needs to be pa
 
 Given two positive integers, passed in as strings, return the sum of the two integers as a string.
 You may not assume that the strings are the same length or that the sum will be less than
-INT_MAX.
+`INT_MAX`.
 You may assume that only the characters 0-9 will be in the string.
 Neither number will contain any leading zeros.
 
 #### Example
 
-stringSum(""111"", ""111"")
+stringSum("111", "111")
 
-""222""
+"222"
 
-stringSum(""999"",""91"")
+stringSum("999","91")
 
-""1090""
+"1090"
 
-stringSum(""2147483647"", ""1"")
+stringSum("2147483647", "1")
 
-""2147483648""
+"2147483648"
 
 #### Solution
 
@@ -2032,7 +1996,7 @@ using namespace std;
 // cs31 practice problem. given two strings, convert them into integers and add them
 
 string stringSum(string num1, string num2) {
-    string out = """";
+    string out = "";
     int i = 1;
     bool carry = false;
 
@@ -2065,7 +2029,7 @@ string stringSum(string num1, string num2) {
 
 
 int main() {
-    cout << stringSum("""", ""900"");
+    cout << stringSum("", "900");
     return 0;
 }
 
@@ -2102,7 +2066,7 @@ int missingNumber(int size, int arr[]) {
 
 *Contributed by Yaacov Tarko*.
 
-Create a struct Student that stores the student's name as a string as the student's grade as an integer. Create a class Course that stores a string containing the course name (ex: ""CS 31"") and an array of Students. Course can have additional member variables as needed.  Course name should be specified as an argument to the Course constructor, and should never change. Students should be added individually by a member function of Course, addStudent, that takes user input with cin and cout and returns 0 if it succeeds. A class can have up to 128 students, and if it has more than addStudent should return 1, output an error message, and not add the student.  Now, write a function printStudents() that prints the names of students to the console in the order of their grades, from highest to lowest. 
+Create a struct Student that stores the student's name as a string as the student's grade as an integer. Create a class Course that stores a string containing the course name (ex: "CS 31") and an array of Students. Course can have additional member variables as needed.  Course name should be specified as an argument to the Course constructor, and should never change. Students should be added individually by a member function of Course, addStudent, that takes user input with cin and cout and returns 0 if it succeeds. A class can have up to 128 students, and if it has more than addStudent should return 1, output an error message, and not add the student.  Now, write a function printStudents() that prints the names of students to the console in the order of their grades, from highest to lowest. 
 
 ```cpp
 //
@@ -2195,7 +2159,7 @@ int Course::printStudents() {
     }
     // print the students' names and grades
     for (int i = 0; i < num_students; i++) {
-        std::cout << students[i]->name << "" "" << students[i]->grade << ""\n"";
+        std::cout << students[i]->name << " " << students[i]->grade << "\n";
     }
     return 0;
 }
@@ -2205,7 +2169,7 @@ int Course::printStudents() {
 // This is a tester. You wouldn't need to write it on the exam.
 // I used it to make sure my code works properly.
 int main(int argc, const char * argv[]) {
-    Course CS31(""CS31"");
+    Course CS31("CS31");
     for (int i = 0; i < 10; i++) {
         CS31.addStudent();
     }
@@ -2223,7 +2187,7 @@ int main(int argc, const char * argv[]) {
 
 *Kyle Liang*.
 
-Consider a number n. Find the sum of all prime numbers less than or equal to n.
+Consider a number `n`. Find the sum of all prime numbers less than or equal to `n`.
 
 #### Example
 
@@ -2233,7 +2197,7 @@ sumOfPrimes(12) = 28;
 
 #### Solution
 
-2 for loops. One to iterate numbers i to n, one to check if that number i is prime.
+2 for loops. One to iterate numbers `i` to `n`, one to check if that number `i` is prime.
 There is an optimization for one for loop (see if you can find it).
 
 ```cpp
@@ -2322,8 +2286,8 @@ void changeMachine(int cents){
 
 #### Example
 
-	`changeMachine(78) prints ""3 quarter(s) 3 penny(s)"" `
-	`changeMachine(15) prints ""1 dime(s) 1 nickel(s)"" `
+	`changeMachine(78) prints "3 quarter(s) 3 penny(s)" `
+	`changeMachine(15) prints "1 dime(s) 1 nickel(s)" `
 
 
 
@@ -2350,13 +2314,13 @@ void changeMachine(int cents) {
         }
     }
     if (quarters > 0)
-        cout << quarters << "" quarter(s) "";
+        cout << quarters << " quarter(s) ";
     if (dimes > 0)
-        cout << dimes << "" dime(s) "";
+        cout << dimes << " dime(s) ";
     if (nickels > 0)
-        cout << nickels << "" nickel(s) "";
+        cout << nickels << " nickel(s) ";
     if (pennies > 0)
-        cout << pennies << "" cent(s) "";
+        cout << pennies << " cent(s) ";
 }
 int main() {
 }
@@ -2501,7 +2465,7 @@ int main() {
 
 *Contributed by James Mullen*.
 
-Given a positive integer, write a method convert_to_digit_array that returns an array of 10 integers. Each value in the array should correspond to the count of that digit in the given integer.
+Given a positive integer, write a method `convert_to_digit_array` that returns an array of 10 integers. Each value in the array should correspond to the count of that digit in the given integer.
 
 #### Example
 
@@ -2576,7 +2540,6 @@ int** creat_identity_matrix(int n) {
 ```
 
 ---
-
 ### Palindromic Number
 
 *Jun Kai Ong*.
@@ -2585,16 +2548,22 @@ Write a function isPalindromicNum that returns whether a given positive integer 
 (A palindromic number sequence is a number that reads the same backwards as forwards.)  
 
 #### Example 1
-int n = 123; 
+```cpp
+int n = 123;
 cout << isPalindromicNum(n); // outputs false
+```
 
 #### Example 2
+```cpp
 int n = 1;
 cout << isPalindromicNum(n); // outputs true; 
+```
 
 #### Example 3
+```cpp
 int n = 1221;
 cout << isPalindromicNum(n); // outputs true; 
+```
 
 
 #### Solution
@@ -2603,15 +2572,16 @@ bool isPalindromicNum(int num) {
     int n = num; 
     int backwards = 0;
     while (n != 0) {
-     backwards += n % 10;
-     n /= 10;
-     if (n == 0)
-       break;
-     backwards *= 10;}
+        backwards += n % 10;
+        n /= 10;
+        if (n == 0)
+            break;
+        backwards *= 10;
+    }
     if (backwards != num)
-      return false;
+        return false;
     else
-      return true;
+        return true;
 }
 ```
 
@@ -2671,17 +2641,17 @@ In our solution, we iterate through the plaintext letter by letter. A few items 
 using namespace std;
 
 string vigenere(string plaintext, string key) {
-    string ciphertext;
+string ciphertext;
 
-    for (size_t i = 0; i < plaintext.length(); i++) {
-        char plainChar = plaintext[i];
-        char keyChar = key[i % key.length()];
+for (size_t i = 0; i < plaintext.length(); i++) {
+char plainChar = plaintext[i];
+char keyChar = key[i % key.length()];
 
-        char cipherChar = 'A' + (((plainChar - 'A') + (keyChar - 'A')) % 26);
-        ciphertext += cipherChar;
-    }
+char cipherChar = 'A' + (((plainChar - 'A') + (keyChar - 'A')) % 26);
+ciphertext += cipherChar;
+}
 
-    return ciphertext;
+return ciphertext;
 }
 ```
 
@@ -2691,7 +2661,7 @@ string vigenere(string plaintext, string key) {
 
 *Contributed by Yujing Fan*.
 
-Below is a code segment for the class Student, fill in the blank of function`Student (int ID, int grade, string name, Student* nextStudent); getgrade(); get_nextGrade(); updateGrade(int score);`!
+Below is a code segment for the class Student, fill in the blank of functions `Student (int ID, int grade, string name, Student* nextStudent); getgrade(); get_nextGrade(); updateGrade(int score);`!
 
 
 #### Solution
@@ -2705,44 +2675,50 @@ Below is a code segment for the class Student, fill in the blank of function`Stu
 using namespace std;
 
 class Student {
- public:
-  Student() {
-    Student_ID = 0;
-    Student_grade = 0;
-    Student_name = """";
-    next_Student = nullptr;
-  }
-  Student(int ID, int grade, string name, Student* nextStudent);
-  int getID() {
-    return Student_ID;
-  }/*return the ID of current student*/
-  int getgrade() {
-    return Student_grade;
-  }/*return the grade of current student*/
-  string getname() {
-    return Student_name;
-  }/*return the name of current student*/
-  Student* getNextstudent() {
-    return next_Student;
-  }/*return the pointer that points to the next student*/
-  int updateGrade(int score) {
-    Student_grade = score;
-  }  // update the current grade with new score
-  int get_nextGrade() {
-    return next_Student->getgrade();
-  }  // return the grade of next student
-  
- private:
-  int Student_ID;
-  int Student_grade;
-  string Student_name;
-  Student* next_Student;
+public:
+Student() {
+Student_ID = 0;
+Student_grade = 0;
+Student_name = """";
+next_Student = nullptr;
+}
+Student(int ID, int grade, string name, Student* nextStudent);
+
+int getID() {
+return Student_ID;
+}/*return the ID of current student*/
+
+int getgrade() {
+return Student_grade;
+}/*return the grade of current student*/
+
+string getname() {
+return Student_name;
+}/*return the name of current student*/
+
+Student* getNextstudent() {
+return next_Student;
+}/*return the pointer that points to the next student*/
+
+int updateGrade(int score) {
+Student_grade = score;
+}  // update the current grade with new score
+
+int get_nextGrade() {
+return next_Student->getgrade();
+}  // return the grade of next student
+
+private:
+int Student_ID;
+int Student_grade;
+string Student_name;
+Student* next_Student;
 };
 Student::Student(int ID, int grade, string name, Student* nextStudent) {
-  Student_ID = ID;
-  Student_grade = grade;
-  Student_name = name;
-  next_Student = nextStudent;
+Student_ID = ID;
+Student_grade = grade;
+Student_name = name;
+next_Student = nextStudent;
 }
 
 ```
@@ -2753,13 +2729,15 @@ Student::Student(int ID, int grade, string name, Student* nextStudent) {
 
 *Contributed by Miranda Ku*.
 
-The following code is supposed to print the numbers from 0 to 5, as follows:
+The following code is supposed to print the numbers from `0` to `5`, as follows:
+```cpp
 0
 1
 2
 3
 4
 5
+```
 
 However, it does not. Identify the problems in the code below. You need not make actual fixes (the code is too flawed).
 You should be able to identify two major problems.
@@ -2772,79 +2750,40 @@ You should be able to identify two major problems.
 #include <time.h>
 
 int* badFunc() {
-  int x, y[6];
-  x = 0;
-  for (; x < 6; x++) {
-    y[x] = x;
-  }
-  
-  int *copy = y;
-  for (; x < 5; x++) {
-    std::cout << *copy << std::endl;
-    copy++;
-  }
-  return copy;
+int x, y[6];
+x = 0;
+for (; x < 6; x++) {
+y[x] = x;
+}
+
+int *copy = y;
+for (; x < 5; x++) {
+std::cout << *copy << std::endl;
+copy++;
+}
+return copy;
 }
 
 void trample() {
-    unsigned int seed = time(NULL);
-    int x[100000];
-    for (int i = 0; i < 100000; i++)
-      x[i] = rand_r(&seed);
+unsigned int seed = time(NULL);
+int x[100000];
+for (int i = 0; i < 100000; i++)
+x[i] = rand_r(&seed);
 }
 
 int main() {
-    int* ret = badFunc();
-    trample();
-    std::cout << *ret << std::endl;
+int* ret = badFunc();
+trample();
+std::cout << *ret << std::endl;
 }
 
 ```
 
 #### Solution
 
-The first problem is that the second loop is never being entered because x's value is 6. Thus it will never be less than 5 and the printing loop is never entered.
-Secondly, the function returns a local address which is then freed for the computer to be able to reuse, which the function trample() aids with.
+The first problem is that the second loop is never being entered because `x`'s value is `6`. Thus it will never be less than `5` and the printing loop is never entered.
+Secondly, the function returns a local address which is then freed for the computer to be able to reuse, which the function `trample()` aids with.
 Thus printing this address is erroneous. Fixing this problem with this current code structure seems to be a useless exercise, as there are simply much better ways to write a program that does the same thing, so don't worry about it.
----
-
-### Palindromic Number
-
-*Jun Kai Ong*.
-
-Write a function isPalindromicNum that returns whether a given positive integer is a palindromic number sequence. 
-(A palindromic number sequence is a number that reads the same backwards as forwards.)  
-
-#### Example 1
-int n = 123; 
-cout << isPalindromicNum(n); // outputs false
-
-#### Example 2
-int n = 1;
-cout << isPalindromicNum(n); // outputs true; 
-
-#### Example 3
-int n = 1221;
-cout << isPalindromicNum(n); // outputs true; 
-
-
-#### Solution
-```cpp
-bool isPalindromicNum(int num) {
-    int n = num; 
-    int backwards = 0;
-    while (n != 0) {
-     backwards += n % 10;
-     n /= 10;
-     if (n == 0)
-       break;
-     backwards *= 10;}
-    if (backwards != num)
-      return false;
-    else
-      return true;
-}
-```
 
 ---
 
@@ -2858,37 +2797,40 @@ Both uppercase and lowercase letters should be mapped to the same index.
 If there are any non-alphabetical characters in the array, return -1.
 
 Given Code:
-`#include <iostream>
-
-int alphaSum(int a[], int size);`
+```cpp
+#include <iostream>
+int alphaSum(int a[], int size);
+```
 
 #### Example
 
+```
 Input : a, d, f, b
 Answer: 0 + 3 + 5 + 1 = 9
 Output: 9
+```
 
 #### Solution
 
 ```cpp
 int alphaSum(int a[], int size) {
-    int sum = 0;
-    
-    // Store int value of a, since we want to count up from there
-    int aIndex = static_cast<int>('a');
-    
-    for (int i = 0; i < size; i++) {
-        // Check if a[i] is a letter
-        if (!isalpha(a[i]))
-            return -1;
-        
-        // Add on the ASCII value of the current char minus the ASCII value of 'a'
-        // This results in 'a' having an index of zero and 'z' having an index of 25
-        // Note that a[i] is converted to lower case using tolower first
-        sum += static_cast<int>(tolower(a[i])) - aIndex;
-    }
-    
-    return sum;
+int sum = 0;
+
+// Store int value of a, since we want to count up from there
+int aIndex = static_cast<int>('a');
+
+for (int i = 0; i < size; i++) {
+// Check if a[i] is a letter
+if (!isalpha(a[i]))
+return -1;
+
+// Add on the ASCII value of the current char minus the ASCII value of 'a'
+// This results in 'a' having an index of zero and 'z' having an index of 25
+// Note that a[i] is converted to lower case using tolower first
+sum += static_cast<int>(tolower(a[i])) - aIndex;
+}
+
+return sum;
 }
 
 ```
@@ -2899,7 +2841,7 @@ int alphaSum(int a[], int size) {
 
 *Contributed by Ayush Rath*.
 
-Trace through ```main()``` and determine the output
+Trace through `main()` and determine the output
 
 ```cpp
 #include <iostream>
@@ -2907,42 +2849,42 @@ Trace through ```main()``` and determine the output
 using namespace std;
 
 void convolve(int* a, int* b, int* c, int na, int nb, int nc) {
-  int tmp[7];
-  for (int* i = a; i < a + na; i++) {
-    int index = i - a;
-    tmp[na - index - 1] = *i;
-  }
+int tmp[7];
+for (int* i = a; i < a + na; i++) {
+int index = i - a;
+tmp[na - index - 1] = *i;
+}
 
-  for (int i = 0; i < nc; i++) {
-    int k = i;
-    int val = 0;
-    for (int j = 0; j < nb; j++) {
-      if (k >= 0 && k < na) {
-        val += (a[k] * b[j]);
-      }
-      k--;
-      c[i] = val;
-    }
-  }
+for (int i = 0; i < nc; i++) {
+int k = i;
+int val = 0;
+for (int j = 0; j < nb; j++) {
+if (k >= 0 && k < na) {
+val += (a[k] * b[j]);
+}
+k--;
+c[i] = val;
+}
+}
 }
 
 int main() {
-  int a[7] = { 0, 0, 0, 1, 1, 1, 1 };
-  int b[7] = { 0, 0, 0, 8, 4, 2, 1 };
-  int c[13];
+int a[7] = { 0, 0, 0, 1, 1, 1, 1 };
+int b[7] = { 0, 0, 0, 8, 4, 2, 1 };
+int c[13];
 
-  convolve(a, b, c, 7, 7, 13);
+convolve(a, b, c, 7, 7, 13);
 
-  for (int i = 0; i < 13; i++) {
-    cout << c[i];
+for (int i = 0; i < 13; i++) {
+cout << c[i];
 
-    if (i % 2 == 0) {
-      cout << endl;
-    } else {
-      cout << "" "";
-    }
-  }
-  return 0;
+if (i % 2 == 0) {
+cout << endl;
+} else {
+cout << "" "";
+}
+}
+return 0;
 }
 ```
 
@@ -2955,25 +2897,25 @@ First iteration:
 The first element of ```b``` is multiplied by the last element of ```a```, the result is stored in ```c[0]```
 
 Second Iteration:
-The first two elements of ```b``` are multiplied by the last two elements of ```a```, the sum of the products is stored in c[0].
+The first two elements of ```b``` are multiplied by the last two elements of ```a```, the sum of the products is stored in `c[0]`.
 
 Take note of the pattern and extrapolate:
 
 1:
 ```
-      *******
+*******
 *******
 ```
 
 2:
 ```
-    *******
+*******
 *******
 ```
 
 3
 ```
-    *******
+*******
 *******
 ```
 
@@ -2983,7 +2925,7 @@ Take note of the pattern and extrapolate:
 13:
 ```
 *******
-      *******
+*******
 ```
 
 When the contents of ```c``` are printed, there is a line break after every even indexed element, note that arrays in C++ start with an index of 0.
@@ -3012,9 +2954,9 @@ Given an input string, reverse the string word by word (separated by space).
 
 #### Example
 
-input: "the brown fox"
+Input: `"the brown fox"`
 
-output: "eht nworb xof"
+Output: `"eht nworb xof"`
 
 #### Solution
 
@@ -3027,28 +2969,28 @@ using namespace std;
 // you can also implement your own reverse function
 
 string reverseWords(string s) {
-        string str = "";
-        int l = s.size();
-        if (!l)
-        return;
-        reverse(s.begin(), s.end());
-        int index = 0;
-        for (int i = 0; i < l; i++) {
-            if (s[i] != ' ') {
-                if (index != 0) 
-                   s[index++] = ' ';
-                int j = i;
-                for (j = i; j < l && s[j] != ' '; j++) {
-                    s[index] = s[j];
-                    index++;
-                }
-                reverse(s.begin()+index-(j-i), s.begin()+index);
-                i = j;
-            }
-        }
-        s.erase(s.begin()+index, s.end());
-        return s;
-    }
+string str = "";
+int l = s.size();
+if (!l)
+return;
+reverse(s.begin(), s.end());
+int index = 0;
+for (int i = 0; i < l; i++) {
+if (s[i] != ' ') {
+if (index != 0) 
+s[index++] = ' ';
+int j = i;
+for (j = i; j < l && s[j] != ' '; j++) {
+s[index] = s[j];
+index++;
+}
+reverse(s.begin()+index-(j-i), s.begin()+index);
+i = j;
+}
+}
+s.erase(s.begin()+index, s.end());
+return s;
+}
 
 ```
 
@@ -3060,21 +3002,27 @@ string reverseWords(string s) {
 
 One simple way to encrypt text is to write all of the even-index (starting at 0)
 characters, followed by all of the odd index characters, ignoring punctuation and
-whitespace. For example, we might encode "I love CS133" as "IoeS3lvC13". Write a
+whitespace. For example, we might encode `"I love CS133"` as `"IoeS3lvC13"`. Write a
 method called encrypt that takes a String as a parameter and returns a new String object
 that represents the result of encrypting the parameter String. Complete the method
 signature and the body of the method below::
 
 #### Example
 
+```
 Input: "I love CS31"
 Output: "IoeS3lvC13"
+```
 
+```
 Input: ""
 Output: ""
+```
 
+```
 Input: "look!at!this!encryption!"
 Output: "loatiecytookthsnrpin"
+```
 
 #### Solution
 
@@ -3132,29 +3080,29 @@ The only tricky part is the line right before `return result`, which includes th
 using namespace std;
 
 string compress(const string& s) {
-    if (s.empty())
-        return s;
-    string result;
-    char prev = s[0];
-    int count = 1;
-    for (int i = 1; i < s.size(); i++) {
-        if (prev == s[i]) {
-            count++;
-        } else {
-            result += to_string(count) + prev;
-            prev = s[i];
-            count = 1;
-        }
-    }
-    result += to_string(count) + prev;
-    return result;
+if (s.empty())
+return s;
+string result;
+char prev = s[0];
+int count = 1;
+for (int i = 1; i < s.size(); i++) {
+if (prev == s[i]) {
+count++;
+} else {
+result += to_string(count) + prev;
+prev = s[i];
+count = 1;
+}
+}
+result += to_string(count) + prev;
+return result;
 }
 
 int main() {
-    string s = "aaaaabbbc";
-    cout << compress(s) << endl;
-    s = "c";
-    cout << compress(s) << endl;
+string s = "aaaaabbbc";
+cout << compress(s) << endl;
+s = "c";
+cout << compress(s) << endl;
 }
 ```
 
@@ -3168,7 +3116,7 @@ Given an array nums, write a function to move all 0's to the end of it while mai
 
 #### Example
 
-For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums should be [1, 3, 12, 0, 0]
+For example, given `nums = [0, 1, 0, 3, 12]`, after calling your function, `nums` should be `[1, 3, 12, 0, 0]`
 
 #### Solution
 
@@ -3181,19 +3129,19 @@ For example, given nums = [0, 1, 0, 3, 12], after calling your function, nums sh
 using namespace std;
 
 void moveZeroes(vector<int> nums) {
-    int j = 0, i = 0;
-    for (; i < nums.size(); i++, j++) {
-        if (nums[i] == 0) {
-           while (i < nums.size()-1 && nums[i] == 0) {
-               i++;
-           }
-        }
-        nums[j] = nums[i];
-    }
-    while (j < i) {
-        nums[j] = 0;
-        j++;
-    }
+int j = 0, i = 0;
+for (; i < nums.size(); i++, j++) {
+if (nums[i] == 0) {
+while (i < nums.size()-1 && nums[i] == 0) {
+i++;
+}
+}
+nums[j] = nums[i];
+}
+while (j < i) {
+nums[j] = 0;
+j++;
+}
 }
 ```
 
@@ -3203,44 +3151,44 @@ void moveZeroes(vector<int> nums) {
 
 *Contributed by Changfei Shi*.
 
-Given two non-negative numbers num1 and num2 represented as strings, return the sum of num1 and num2.
+Given two non-negative numbers `num1` and `num2` represented as strings, return the sum of `num1` and `num2`.
 
 Note:
-    1. Both num1 and num2 contains only digits 0-9.
-    2. Both num1 and num2 do not contain any leading zero.
-    You cannot use the function atoi or otherwise directly convert string to integer or vice versa. 
+1. Both `num1` and `num2` contains only digits 0-9.
+2. Both `num1` and `num2` do not contain any leading zero.
+3. You cannot use the function `atoi` or otherwise directly convert string to integer or vice versa. 
 
 #### Solution
 
 
 ```cpp
 string addStrings(string num1, string num2) {
-    int i = 0;
-    int carry = 0;
-    string sum = """";
-    while (i &lt; num1.size() || i &lt; num2.size()) {
-        int a, b;
-        // Convert both of the values to their integer representations
-        if (i &lt; num1.size())
-            a = (num1[num1.size() - 1 - i]) - '0';
-        else
-            a = 0;
-        if (i &lt; num2.size())
-            b = (num2[num2.size() - 1 - i]) - '0';
-        else
-            b = 0;
-        // Check for the sum of the two values + the carry value
-        sum = static_cast<char>((a + b + carry) % 10 + '0') + sum;
-        if ((a + b + carry) &gt;= 10)
-            carry = 1;
-        else
-            carry = 0;
-        i++;
-    }
-    if (carry == 1) {
-        sum = '1' + sum;
-    }
-    return sum;
+int i = 0;
+int carry = 0;
+string sum = """";
+while (i &lt; num1.size() || i &lt; num2.size()) {
+int a, b;
+// Convert both of the values to their integer representations
+if (i &lt; num1.size())
+a = (num1[num1.size() - 1 - i]) - '0';
+else
+a = 0;
+if (i &lt; num2.size())
+b = (num2[num2.size() - 1 - i]) - '0';
+else
+b = 0;
+// Check for the sum of the two values + the carry value
+sum = static_cast<char>((a + b + carry) % 10 + '0') + sum;
+if ((a + b + carry) &gt;= 10)
+carry = 1;
+else
+carry = 0;
+i++;
+}
+if (carry == 1) {
+sum = '1' + sum;
+}
+return sum;
 }
 ```
 
@@ -3253,17 +3201,23 @@ string addStrings(string num1, string num2) {
 You are playing the following Bulls and Cows game with your friend: You write down a number and ask your friend to guess what the number is. Each time your friend makes a guess, you provide a hint that indicates how many digits in said guess match your secret number exactly in both digit and position (called "bulls") and how many digits match the secret number but locate in the wrong position (called "cows"). Your friend will use successive guesses and hints to eventually derive the secret number.
 
 #### Example
- Secret number:  "1807"
- Friend's guess: "7810"
- Hint: 1 bull and 3 cows. (The bull is 8, the cows are 0, 1 and 7.)
- Write a function to return a hint according to the secret number and friend's guess, use A to indicate the bulls and B to indicate the cows. In the above example, your function should return "1A3B".
- 
- Please note that both secret number and friend's guess may contain duplicate digits, for example:
- 
- Secret number:  "1123"
- Friend's guess: "0111"
- In this case, the 1st 1 in friend's guess is a bull, the 2nd or 3rd 1 is a cow, and your function should return "1A1B".
- You may assume that the secret number and your friend's guess only contain digits, and their lengths are always equal.
+```
+Secret number:  "1807"
+Friend's guess: "7810"
+```
+Hint: 1 bull and 3 cows. (The bull is 8, the cows are 0, 1 and 7.)
+
+Write a function to return a hint according to the secret number and friend's guess, use A to indicate the bulls and B to indicate the cows. In the above example, your function should return `"1A3B"`.
+
+Please note that both secret number and friend's guess may contain duplicate digits, for example:
+
+```
+Secret number:  "1123"
+Friend's guess: "0111"
+```
+
+In this case, the 1st 1 in friend's guess is a bull, the 2nd or 3rd 1 is a cow, and your function should return `"1A1B"`.
+You may assume that the secret number and your friend's guess only contain digits, and their lengths are always equal.
 
 
 
@@ -3271,28 +3225,33 @@ You are playing the following Bulls and Cows game with your friend: You write do
 ```cpp
 
 string getHint(string secret, string guess) {
-    int len = secret.size();
-    int bnum = 0, cnum = 0;    // bnum: number of bulls, cnum: number of cows
-    vector<int> cnt1(10, 0), cnt2(10, 0);
-    for (int i = 0; i < len; i++) {
-        int n1 = secret[i] - '0', n2 = guess[i] - '0';
-        if (n1 == n2) 
-          { bnum++;} else {
-            if (cnt2[n1]) {
-                cnum++;
-                cnt2[n1]--;
-            } else { 
-               cnt1[n1]++;
-            }
-            if (cnt1[n2]) {
-                cnum++;
-                cnt1[n2]--;
-            } else {
-              cnt2[n2]++;
-            }
-         }
-    }
-    return to_string(bnum) + "A" + to_string(cnum) + "B";
+int len = secret.size();
+int bnum = 0, cnum = 0;    // bnum: number of bulls, cnum: number of cows
+vector<int> cnt1(10, 0), cnt2(10, 0);
+for (int i = 0; i < len; i++) {
+int n1 = secret[i] - '0', n2 = guess[i] - '0';
+if (n1 == n2) { 
+bnum++;
+} 
+else {
+if (cnt2[n1]) {
+cnum++;
+cnt2[n1]--;
+} 
+else { 
+cnt1[n1]++;
+}
+
+if (cnt1[n2]) {
+cnum++;
+cnt1[n2]--;
+} 
+else {
+cnt2[n2]++;
+}
+}
+}
+return to_string(bnum) + "A" + to_string(cnum) + "B";
 }
 
 
@@ -3332,16 +3291,16 @@ removeCharacter(cstring, 'l');
 ```cpp
 void removeCharacter(char *cstring, char c)
 {
-	char *temp;
-	for ( ; *cstring != '\0'; cstring++) {
-		if (*cstring == c) {
-			temp = cstring+1;
-			while (*cstring != '\0') {
-				*cstring = temp;
-				cstring++;
-			}
-		}
-	}
+  char *temp;
+  for ( ; *cstring != '\0'; cstring++) {
+    if (*cstring == c) {
+      temp = cstring+1;
+      while (*cstring != '\0') {
+        *cstring = temp;
+        cstring++;
+      }
+    }
+  }
 }
 ``` 
 
@@ -3358,11 +3317,12 @@ such that a palindrome can be formed. If not, it should return false.
 
 #### Example
 
+```
 racecar -> true
 racecra -> true
 rcaearc -> true
 racecara -> false
-etc.
+```
 
 #### Solution
 
@@ -3379,50 +3339,50 @@ using namespace std;
 
 
 bool possiblePalindrome(string word) {
-    char foundOdd = '\0';
-    for (int i = 0; i < word.size(); i++) {
-        int count = 0;  // number of instances of word[i]
-        for (int j = 0; j < word.size(); j++) {
-            if (word[i] == word[j])
-                count++;
-        }
-        // If there is an even amount, then there should be a way to rearrange the
-        // characters so that we can form a palindrome (since we can divide them 
-        // and place each half on each side of our palindrome.
+char foundOdd = '\0';
+for (int i = 0; i < word.size(); i++) {
+int count = 0;  // number of instances of word[i]
+for (int j = 0; j < word.size(); j++) {
+if (word[i] == word[j])
+count++;
+}
+// If there is an even amount, then there should be a way to rearrange the
+// characters so that we can form a palindrome (since we can divide them 
+// and place each half on each side of our palindrome.
 
-        // If there is an odd amount, then that is acceptable if word is of odd size 
-        // (one character in the middle will have no matching pair) and there an odd 
-        // amount occurs only once (only ONEcharacter has no matching pair).
+// If there is an odd amount, then that is acceptable if word is of odd size 
+// (one character in the middle will have no matching pair) and there an odd 
+// amount occurs only once (only ONEcharacter has no matching pair).
 
-        if (count % 2 == 1) {
-            // count is odd so we have one unmatched pair
-            if (word.size() % 2 == 1 && (foundOdd == '\0' || foundOdd == word[i])) {
-                // word size is odd and we hadn't found an unmatched pair before (or 
-                // we did, but for this letter), so it's okay
-                foundOdd = word[i];
-                continue;
-            } else {
-                // word size is even OR we already found an unmatched pair before. 
-                // Either way, this doesn't work
-                return false;
-            }
-         }
-    }
+if (count % 2 == 1) {
+// count is odd so we have one unmatched pair
+if (word.size() % 2 == 1 && (foundOdd == '\0' || foundOdd == word[i])) {
+// word size is odd and we hadn't found an unmatched pair before (or 
+// we did, but for this letter), so it's okay
+foundOdd = word[i];
+continue;
+} else {
+// word size is even OR we already found an unmatched pair before. 
+// Either way, this doesn't work
+return false;
+}
+}
+}
 
-    return true;  // We were able to check every letter successfully! We CAN form a palindrome!
+return true;  // We were able to check every letter successfully! We CAN form a palindrome!
 }
 
 /* Closing thoughts... 
-   
-   Is there a case where this function wouldn't work? It's subtle, but possible. Think about it...
 
-   (And an optional hint to motivate CS32)
+Is there a case where this function wouldn't work? It's subtle, but possible. Think about it...
 
-   Is there anything about this implementation that seems unnecessary? If the string was of length
-   10, how many times would we check if word[i] == word[j]? How about 100? 1000? How about for 
-   arbitrary N?
+(And an optional hint to motivate CS32)
 
-   Believe it or not, if you take CS32 you'll figure out how to do this with only one for loop... :)
+Is there anything about this implementation that seems unnecessary? If the string was of length
+10, how many times would we check if word[i] == word[j]? How about 100? 1000? How about for 
+arbitrary N?
+
+Believe it or not, if you take CS32 you'll figure out how to do this with only one for loop... :)
 */
 ```
 
