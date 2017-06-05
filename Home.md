@@ -1,3 +1,5 @@
+# [UPE Tutoring] CS31, CS32, and CS33 Practice Problems
+
 Practice problems contributed by inductees for [Upsilon Pi Epsilon](https://upe.seas.ucla.edu/), edited by the UPE Tutoring Committee.
 
 * [[CS31 Spring '16|CS-31-(Spring-'16)]]
