@@ -1010,9 +1010,6 @@ Write a function to swap two input integers (passed by reference) in place. This
 
 ```cpp
 void swap(int &a, int &b) {
-    if (a == b)
-      return;
-
     a ^= b;
     b ^= a;
     a ^= b;
@@ -1026,10 +1023,7 @@ To see how this works let's look at an example using `a = 15`, and `b = 6`.
 
 First we set `a = 1111 ^ 0110 = 1001`. Next we set `b = 0110 ^ 1001 = 1111`. Finally we set `a = 1001 ^ 1111 = 0110`.
 
-Note: The if-check is needed for the instance when both numbers are the same, since `a ^ a = 0` and thus our method will not work.
 ---
-
-
 
 ### Decode Switch Statement from Assembly
 
