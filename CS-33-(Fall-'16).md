@@ -1010,7 +1010,7 @@ Write a function to swap two input integers (passed by reference) in place. This
 
 ```cpp
 void swap(int &a, int &b) {
-    if (&a == &b) return;
+    if (&a == &b) return; // Needed, or else "a ^= b", a.k.a. "a ^= a" will make both a and b always 0.
     a ^= b;
     b ^= a;
     a ^= b;
@@ -1023,6 +1023,8 @@ To see how this works let's look at an example using `a = 15`, and `b = 6`.
 `b` in binary is `0110`.
 
 First we set `a = 1111 ^ 0110 = 1001`. Next we set `b = 0110 ^ 1001 = 1111`. Finally we set `a = 1001 ^ 1111 = 0110`.
+
+The if check
 
 ---
 
