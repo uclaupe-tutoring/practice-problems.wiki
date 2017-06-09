@@ -1010,6 +1010,7 @@ Write a function to swap two input integers (passed by reference) in place. This
 
 ```cpp
 void swap(int &a, int &b) {
+    if (&a == &b) return;
     a ^= b;
     b ^= a;
     a ^= b;
