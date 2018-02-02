@@ -7,11 +7,15 @@ Given two sorted arrays, print the values common to both arrays.
 #### Example
 
 Input:
+```
 0 1 3 8
 0 3 7 8 11 13
+```
 
 Output:
+```
 0 3 8
+```
 
 #### Solution
 
@@ -45,7 +49,8 @@ Given a list of strings, erase the even sized strings and return the number of s
 
 #### Example
 
-`std::list<string> professors = {"smallberg", "nachenberg", "eggert", "reinmann"};`  
+`std::list<string> professors = {"smallberg", "nachenberg", "eggert", "reinmann"};`
+
 `eraseEven(professors)` should erase nachenberg, eggert, and reinmann and return 3
 
 #### Solution
@@ -118,16 +123,18 @@ for (int i = 0 ; i < q * q ; i++)
 #### Solution
 
 1. O(n^3)
+
 The outer loop runs n times, and the inner loop runs n^2 times. Total is O(n * n^2) = O(n^3).
 
 2. O(n^2)
+
 The first loop is O(n) and the second loop is O(n^2). However, ignore the first loop because we only consider the highest order term.
 
 3. O(n^2 + q^2)
+
 The different variables n and q must be taken into account when calculating the big-o notation. The first loop runs n^2 times, and the second loop runs q^2 times--for a total of O(n^2 + q^2).
 
 ---
-
 
 ### Count Nodes Recursively
 
@@ -171,10 +178,7 @@ int main(){
 
 *Contributed by Brian Raymond*.
 
-You're trying to get hired at a new company but the recruiter is first giving you a little test.
-Given the following mysterySort function, determine what the order of the variables in the sortme
-array would be after two passes through the outermost while loop.
-
+You're trying to get hired at a new company but the recruiter is first giving you a little test. Given the following mysterySort function, determine what the order of the variables in the sortme array would be after two passes through the outermost while loop.
 
 ```cpp
 #include <iostream>
@@ -209,26 +213,19 @@ int main() {
 
 #### Solution
 
-[12, 9, 29, 50, 38, 84, 63, 92, 72]
+`[12, 9, 29, 50, 38, 84, 63, 92, 72]`
 
-This problem can be solved two ways, either by recognizing that the function
-is a slightly modified version of bubble sort or by stepping through the function
-oneself, line by line.
+This problem can be solved two ways, either by recognizing that the function is a slightly modified version of bubble sort or by stepping through the function oneself, line by line.
 
-For those who recognize that the function is similar to bubblesort, here are the
-following differences which must be observed to get the correct answer.
+For those who recognize that the function is similar to bubblesort, here are the following differences which must be observed to get the correct answer.
 
-1. Rather than compare neighboring indices in the unsorted array, this function 
-compares indices which are bar spots away starting from the bar'th index.
+1. Rather than compare neighboring indices in the unsorted array, this function compares indices which are bar spots away starting from the bar'th index.
 
-2. After every loop this jump of size bar is halved.
+2. After every loop this jump of size bar is halved. 
 
-3. Rather than looping until no two indices have to be swapped, this function
-goes through one pass of the array for each distinct value of bar.
+3. Rather than looping until no two indices have to be swapped, this function goes through one pass of the array for each distinct value of bar.
 
-4. Whenever the value x at an index i is less than the value y at index (i - bar),
-that value x is continually swapped with the newest y until it is greater than or 
-equal to the new value of y at (new i - bar).
+4. Whenever the value x at an index i is less than the value y at index (i - bar), that value x is continually swapped with the newest y until it is greater than or equal to the new value of y at (new i - bar).
 
 ---
 
@@ -262,17 +259,13 @@ void replace(char* word, char from, char to) {
 
 *Contributed by Sam Rubenacker*.
 
-Verify that a binary tree is a binary search tree (BST), i.e., all the nodes follow the rules of a binary search tree.
-Nodes with values smaller than the current node are in the left branch, and nodes with values greater than the current node
-are in the right branch.
+Verify that a binary tree is a binary search tree (BST), i.e., all the nodes follow the rules of a binary search tree. Nodes with values smaller than the current node are in the left branch, and nodes with values greater than the current node are in the right branch.
 
 #### Solution
 
-The solution relies on the properties of an in-order traversal of the binary tree.  If the binary tree is in fact a binary 
-search tree, the in-order traversal will traverse the values in an increasing/sorted fashion.
+The solution relies on the properties of an in-order traversal of the binary tree.  If the binary tree is in fact a binary search tree, the in-order traversal will traverse the values in an increasing/sorted fashion.
 
 ```cpp
-
 // Verify that a binary search tree is in the correct order
 
 struct Node {
@@ -315,9 +308,7 @@ bool verify_bst(Node *root) {
 
 *Contributed by Cody Ley-Han*.
 
-Given a pointer to the head of a binary search tree, adjust the tree so that it
-now has values less than itself to the right, and values greater than itself to
-the left.
+Given a pointer to the head of a binary search tree, adjust the tree so that it now has values less than itself to the right, and values greater than itself to the left.
 
 #### Example
 
@@ -348,7 +339,7 @@ Output:
 The first step to solve this problem is to realize that each node just has to
 swap its children in order for the BST to meet the requirements of the problem.
 
-This can be done in two ways, recursively and iteratively.  The recursive solution
+This can be done in two ways, recursively and iteratively. The recursive solution
 is much easier to reason about.
 
 ```cpp
@@ -412,7 +403,6 @@ void reverseTreeIter(Node* root) {
         n->m_right = temp;
     }
 }
-
 ```
 
 ---
@@ -434,8 +424,7 @@ Point of intersection: 8 (numbers represent addresses)
 
 #### Solution
 
-There are many possible solutions, but below is a solution that does this task in O(n) time. It only requires traversing through each linked list twice.
-The key is to find the difference in length between the two lists and then traversing through both lists simultaneously, checking the addresses of the nodes as you go.
+There are many possible solutions, but below is a solution that does this task in O(n) time. It only requires traversing through each linked list twice. The key is to find the difference in length between the two lists and then traversing through both lists simultaneously, checking the addresses of the nodes as you go.
 
 ```cpp
 #include <iostream>
@@ -517,7 +506,9 @@ int main() {
   cout << intersect << endl;
 }
 ```
+
 ---
+
 ### Reverse a Singly Linked List
 
 *Contributed by Nathan Smith*.
@@ -563,7 +554,9 @@ Node* reverse(Node *ptr) {
   return prev;
 }
 ```
+
 ---
+
 ### Reshape a 2-D Vector
 
 *Contributed by Zhiyuan Yang*.
@@ -576,8 +569,6 @@ Input: `vector<vector<int>> matrix = {{1, 2, 3}, {4, 5, 6}}, int r = 3, int c = 
 output: `vector<vector<int>> new_matrix = {{1, 2}, {3, 4}, {5, 6}}` 
 
 #### Solution
-
-
 
 ```cpp
 #include <iostream>
@@ -643,7 +634,6 @@ Asks students to write a function that takes a c string as input, reverses the w
 Input: Mom thinks I am cool
 Output: cool am I thinks Mom
 
-
 ```cpp
 #include <string>
 #include <iostream>
@@ -661,10 +651,10 @@ void reverse(char input[]) {
         }
         i++;
     }
-    cout << a << "" "";
+    cout << a << " ";
 }
-
 ```
+
 ---
 
 ### Fast Exponential
@@ -677,15 +667,13 @@ In CS31, you have probably written a program to calculate p^n for integers p and
 
 Using the powerful tool of recursion, can you implement a faster exponential algorithm using the following idea?
 
-2^5 = (2^2) * (2^2) * 2 = 4 * 4 * 2 = 32
+`2^5 = (2^2) * (2^2) * 2 = 4 * 4 * 2 = 32`
 
-2^2 = (2^1) * (2^1) = 2 * 2 = 4
+`2^2 = (2^1) * (2^1) = 2 * 2 = 4`
 
-You may stop at 2^0 and 2^1. 
+You may stop at `2^0` and `2^1`. 
 
-You will receive two ""int"" type positive integers, p and n. Please print the 
-
-result of (p ^ n) % N. (N = 10007)
+You will receive two "int" type positive integers, p and n. Please print the result of `(p ^ n) % N`. (N = 10007)
 
 #### Example I/O
 
@@ -709,8 +697,6 @@ int FastExp(int p, int n) {
 }
 ```
 
-
-
 ---
 
 ### Merging Arrays for Schmoogle
@@ -721,18 +707,18 @@ You are working at the company Schmoogle and want to combine an unsorted array w
 
 Your solution function has the signature:
 
-`	void solution(int[] sorted, int sorted_size, int[] unsorted, int unsorted_size, int[] result)`
+`void solution(int[] sorted, int sorted_size, int[] unsorted, int unsorted_size, int[] result)`
 
 And you are allowed to call the O(n*log(n)) sorting function:
 
-`	void mergeSort(int arr[], int start_index, int end_index)`
+`void mergeSort(int arr[], int start_index, int end_index)`
 
 #### Solution
 
-The bruteforce solution is O((m+n)*log(m+n)) which is O((m+m^2)*log(m+m^2)) = O((m^2)*2log(m)) = O(m^2*log(m))
+The bruteforce solution is `O((m+n)*log(m+n))` which is `O((m+m^2)*log(m+m^2)) = O((m^2)*2log(m)) = O(m^2*log(m))`
 
 A more efficient solution would be to sort the unsorted array then combine them in O(m+n) time
-This takes O(m*log(m) + (m+n)) = O(m*log(m) + m^2) = O(m^2):
+This takes `O(m*log(m) + (m+n)) = O(m*log(m) + m^2) = O(m^2)`:
 
 ```
 void solution(int sorted[], int sorted_size, int unsorted[], int unsorted_size, int result[]) {
@@ -758,21 +744,15 @@ void solution(int sorted[], int sorted_size, int unsorted[], int unsorted_size, 
 }
 ```
 
-
-
 ---
 
 ### Preorder Traversal
 
 *Contributed by Colin Yang*.
 
-Implement preorder traversal of binary tree with recursion.
-The definition of binary tree node and function prototype for
-`Preorder` is given below.
+Implement preorder traversal of binary tree with recursion. The definition of binary tree node and function prototype for `Preorder` is given below.
 
-Consider first implement the function `PostOrder` with recursion, then
-implement it without recursion. For the no recursion version, what
-additional data structure will you need?
+Consider first implement the function `PostOrder` with recursion, then implement it without recursion. For the no recursion version, what additional data structure will you need?
 
 ```cpp
 struct Node {
@@ -784,14 +764,11 @@ struct Node {
 void PreOrder(Node *root);
 ```
 
-Hint: when implementing preorder traversal without recursion, consider
-using a stack.
-
+Hint: when implementing preorder traversal without recursion, consider using a stack.
 
 #### Solution
 
-One caveat for implement preorder traversal without recursion (with
-stack) is to push right child first, then left child.
+One caveat for implement preorder traversal without recursion (with stack) is to push right child first, then left child.
 
 ```cpp
 void PreOrder(Node *root) {
@@ -800,7 +777,6 @@ void PreOrder(Node *root) {
   PreOrder(root->left);
   PreOrder(root->right);
 }
-
 
 void PreOrderNoRecur(Node *root) {
   if (root == nullptr) return;
@@ -872,22 +848,17 @@ To figure out the resulting output, it’s best to draw out the contents of the 
 
 *Contributed by Xiang Chen*.
 
-Write a recursive function atLeastN() that takes an array of ints of size 
-*len* and returns true if the number passed in as *target* appears in the 
-array at least *n* times, false otherwise. The function prototype is as follows:
+Write a recursive function atLeastN() that takes an array of ints of size *len* and returns true if the number passed in as *target* appears in the array at least *n* times, false otherwise. The function prototype is as follows:
 
 ```cpp
 bool atLeastN(int* arr, int len, int n, int target);
 ```
 
-**RESTRICTIONS:**
-Your solution must use recursion in a useful way. In addition, your solution must not use the keywords *while*, *for*, or *goto*. You must not use global variables or variables declared with the keyword *static*, and you must not modify the function parameter lists. 
+**RESTRICTIONS:** Your solution must use recursion in a useful way. In addition, your solution must not use the keywords *while*, *for*, or *goto*. You must not use global variables or variables declared with the keyword *static*, and you must not modify the function parameter lists. 
 
 #### Example
 
-The following skeleton code contains the function prototype as well as
-some test cases. Implement the function, keeping in mind the restrictions 
-imposed above, then compile the entire code snippet to test your solution. 
+The following skeleton code contains the function prototype as well as some test cases. Implement the function, keeping in mind the restrictions imposed above, then compile the entire code snippet to test your solution. 
 
 ```cpp
 #include <iostream>
@@ -919,7 +890,6 @@ int main() {
 
   std::cout << "ALL TESTS PASSED" << std::endl;
 }
-
 ```
 
 #### Solution
@@ -960,7 +930,6 @@ int main() {
 
   std::cout << "ALL TESTS PASSED" << std::endl;
 }
-
 ```
 
 ---
@@ -970,6 +939,21 @@ int main() {
 *Contributed by Michelle Duan*.
 
 This problem challenges students to use what they know about STL containers to solve a problem--particularly the FIFO storage property of queues and the LIFO storage property of stacks--while restricting the types of containers that can be used to solve the problem. 
+
+```cpp
+/*
+
+ Write a definition for the function reverseQueue
+ that takes a STL queue filled with ints and returns a
+ queue with all of the given queue elements stored in reverse.
+ You are NOT allowed to use any STL container other than
+ queues and stacks. You may assume that the correct libraries or 
+ namespaces have been accounted for.
+ 
+ */
+
+
+```
 
 #### Example
 
@@ -985,7 +969,8 @@ OUTPUT: queue with one element "5"
 
 This is only one possible solution; variants may also be correct. The solution below first moves all of the given queue's elements into a stack. Since the stack is LIFO, it will store the last element of the queue at its top. When these elements are popped into another queue, they will be in the reverse order of what they were in the original queue. 
 
-`queue<int> reverseQueue(queue<int> givenQueue) {
+```
+queue<int> reverseQueue(queue<int> givenQueue) {
 
 int numberElements = givenQueue.size(); 
 
@@ -1007,21 +992,7 @@ for(int i = 0; i < numberElements; i++) {
     
 return reversedQueue; 
 
-}`
-
-```cpp
-/*
-
- Write a definition for the function reverseQueue
- that takes a STL queue filled with ints and returns a
- queue with all of the given queue elements stored in reverse.
- You are NOT allowed to use any STL container other than
- queues and stacks. You may assume that the correct libraries or 
- namespaces have been accounted for.
- 
- */
-
-
+}
 ```
 
 ---
@@ -1030,17 +1001,13 @@ return reversedQueue;
 
 *Contributed by Nicole Wong*.
 
-In computer networking, link layer data framing with the HDLC byte stuffing protocol uses
-a special byte, 01111110, to mark the beginning of a data frame. 
-In order to avoid having this special byte appear in the data, we need to pad the data by 
-inserting a zero after each set of five ones. These extra zeroes are considered overhead.
+In computer networking, link layer data framing with the HDLC byte stuffing protocol uses a special byte, 01111110, to mark the beginning of a data frame. In order to avoid having this special byte appear in the data, we need to pad the data by inserting a zero after each set of five ones. These extra zeroes are considered overhead.
 
-Write a function to recursively count the number of five consecutive 1's
-in a string, not including overlapping strings of ones. 
+Write a function to recursively count the number of five consecutive 1's in a string, not including overlapping strings of ones. 
 
 #### Example
 
-`count_five_ones(""01111110"")` returns 1
+`count_five_ones("01111110")` returns 1
 
 #### Solution
 
@@ -1119,7 +1086,7 @@ set<typename ITER::value_type> selectLargerThanAverage(ITER beg, ITER end){
     // typename ITER::value_type d = 1.5
     // is the same as
     // double d = 1.5
-    // CAUTION: don't fotget the ""typename"" add
+    // CAUTION: don't fotget the "typename" add
 
     set<typename ITER::value_type> rst;
     // YOUR CODE HERE
@@ -1171,6 +1138,7 @@ Write a function `void PrintNums(int sum, int arr[], int arrsize)` that takes an
 #### Example
 
 Example 1:
+```
 Input: sum = 6, arr[] = { 1, 2, 3, 3, 1, 5, 2, -1 , 7}, arrsize = 9
 Output:
 -1,7
@@ -1178,14 +1146,17 @@ Output:
 3,3
 5,1
 7,-1
+```
 
 Example 2:
+```
 Input: sum = 6, arr[] = { 1, 2, 3, 1, 5, 2, -1 , 7}, arrsize = 8
 Output:
 -1,7
 1,5
 5,1
 7,-1
+```
 
 Note that the pair 3,3 is included in the output of Example 1 but not in that of Example 2. Hence, each pair must contain a unique instance of that element.
 
@@ -1241,7 +1212,6 @@ void main() {
     PrintNums(6, arr, 8);
     getchar();
 }
-
 ```
 
 ---
@@ -1250,11 +1220,7 @@ void main() {
 
 *Contributed by Danlin Xie*.
 
-Implement the Partition function:
-int Partition(int a[], int low, int high)
-which uses the first item as the pivot value and moves less-than-or-equal items to the left and larger ones to the right. 
-swap function is provided.
-What is the big O for this function?
+Implement the Partition function: `int Partition(int a[], int low, int high)` which uses the first item as the pivot value and moves less-than-or-equal items to the left and larger ones to the right. Swap function is provided. What is the big O for this function?
 
 #### Solution
 
@@ -1286,15 +1252,13 @@ int Partition(int a[], int low, int high) {
 *Contributed by Anthony Nguyen*.
 
 Write a recursive function that takes in a string as a parameter and returns true if the string is a Palindrome.
-The function prototype is 'bool isPalindrome(string str);'
+The function prototype is `bool isPalindrome(string str);`
 
 #### Example
 
 Example the input "racecar" should return true while "hello" should return false.
 
 #### Solution
-
-
 
 ```cpp
 #include <string>
@@ -1334,10 +1298,10 @@ int hcf(int n1, int n2);
 int main() {
   int n1, n2;
 
-  cout << ""Enter two positive integers: "";
+  cout << "Enter two positive integers: ";
   cin >> n1 >> n2;
 
-  cout << ""H.C.F of "" << n1 << "" & "" <<  n2 << "" is: "" << hcf(n1, n2);
+  cout << "H.C.F of " << n1 << " & " <<  n2 << " is: " << hcf(n1, n2);
 
   return 0;
 }
@@ -1358,49 +1322,45 @@ int hcf(int n1, int n2) {
 
 Write a recursive function to find out all the possible permutation of a string with unique characters (no duplicates of letters.)
 
-
 #### Example
 
-void permutations(""upe"");
+void permutations("upe");
 
 should output:
+```
 upe
 uep
 pue
 peu
 eup
 epu
+```
 
 #### Solution
 
 If we only have one character -- a, then permutations (a) = a
+
 If we have two characters -- b, permutations(ab) = ab, ba
+
 Given these information, how do we count string with 3 characters -- abc. 
-One way of counting is to put each letter in front, 
-then attach all permutations of the rest 2 letters
+
+One way of counting is to put each letter in front, then attach all permutations of the rest 2 letters
+
 So pick a as first letter, attach all permutations of bc:
-a -- abc acb
+    a -- abc acb
 then pick b as first letter, attch all permutations of ac:
-b -- bac bca
+    b -- bac bca
 then pick c as first letter, attch all permutations of ab:
-c -- cab cba
+    c -- cab cba
 
+The solution code is doing the same thing. Lets look at 3 letters -- abc again:
 
-The solution code is doing the same thing.
-Lets look at 3 letters -- abc again:
-
-Use for loop and pick ""a"" as first letter, save in prefix;
-now find all permutations of bc, we then pick b first and attach that to prefix.
-now when we go in to for loop again and theres only c left. prefix is then abc and we output that.
-
-Whenever the new str is empty, the prefix contains a complete string.
-
+Use for loop and pick "a" as first letter, save in prefix; now find all permutations of bc, we then pick b first and attach that to prefix. now when we go in to for loop again and theres only c left. prefix is then abc and we output that. Whenever the new str is empty, the prefix contains a complete string.
 
 ```cpp
 #include <iostream>
 #include <string>
 using namespace std;
-
 
 void sub_perm(string str, string prefix) {
     int len = str.length();
