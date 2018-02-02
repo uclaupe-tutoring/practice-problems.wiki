@@ -15,5 +15,6 @@ Practice problems contributed by [Upsilon Pi Epsilon](https://upe.seas.ucla.edu/
 * CS 33
   * [[CS 33 (Fall '16)|CS-33-(Fall-'16)]]
   * [[CS 33 (Spring '17)|CS-33-(Spring-'17)]]
+  * [[CS 33 (Fall '17)|CS-33-(Fall-'17)]]
 
 Please submit an [issue](https://github.com/uclaupe-tutoring/practice-problems/issues) if you notice a problem with a question.
