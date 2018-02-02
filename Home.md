@@ -11,6 +11,7 @@ Practice problems contributed by [Upsilon Pi Epsilon](https://upe.seas.ucla.edu/
   * [[CS 32 (Spring '16)|CS-32-(Spring-'16)]]
   * [[CS 32 (Fall '16)|CS-32-(Fall-'16)]]
   * [[CS 32 (Spring '17)|CS-32-(Spring-'17)]]
+  * [[CS 32 (Fall '17)|CS-32-(Fall-'17)]]
 * CS 33
   * [[CS 33 (Fall '16)|CS-33-(Fall-'16)]]
   * [[CS 33 (Spring '17)|CS-33-(Spring-'17)]]
