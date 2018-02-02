@@ -6,37 +6,25 @@ Without using for loops, find out if an integer is a power of two
 
 #### Example
 
-Input:
-256
-Output:
-True
+Input: 256
 
-Input:
-0
-Output:
-False
+Output: True
 
-Input:
-1
-Output:
-True
+Input: 0
+
+Output: False
+
+Input: 1
+
+Output: True
 
 #### Solution
-The first condition is simple: all values of 2^x
-are positive.
 
-The second condition relies on a special property of
-any integers of the power of two.
-In binary forms, all of these integers are
-0b00...1...00, 0b1000..., 0b000...1.
-This means that when subtracted by one, these integers would
-look something like 0b00...111...1.
-This makes it easy for n & n-1 to end up as false. Then
-all we need to do is to NOT that condition to turn it into true
-and return the boolean.
+The first condition is simple: all values of 2^x are positive.
+
+The second condition relies on a special property of any integers of the power of two. In binary forms, all of these integers are 0b00...1...00, 0b1000..., 0b000...1. This means that when subtracted by one, these integers would look something like 0b00...111...1. This makes it easy for n & n-1 to end up as false. Then all we need to do is to NOT that condition to turn it into true and return the boolean.
 
 ```cpp
-
 bool isAPowerOfTwo(int n) {
     return (n > 0) & !(n & (n-1));
 }
@@ -48,15 +36,12 @@ bool isAPowerOfTwo(int n) {
 
 *Contributed by Jeffrey Qiu*.
 
-
 Eggert loves to give wacky problems during exams. So, the following are problems that involve
 translating logical operators in C to their assembly equivalents.
 
 Inspired by Eggert's Fall '16 Final Exam
 
-
 Match the corresponding lines in C to their assembly equivalents.
-
 
 C:
 ```cpp
@@ -180,6 +165,7 @@ We want to create a program using pthreads that uses a for-loop to iteratively c
 #### Example
 
 Thus, for the initial threads, we should have a total of 20 print statements, 10 for the parent threads and 10 for the child threads. Sample output is as follows:
+```
 Thread ID: 0
 Thread ID: 1
 Thread ID: 2
@@ -200,10 +186,12 @@ Thread ID: 6
 Thread ID: 7
 Thread ID: 8
 Thread ID: 9
+```
 
 #### Solution
 
 Although this may seem like a straightforward problem, it is very easy to:
+
 1) Create a race condition between the next increment of the variable "i" in the for-loop that creates the threads and the dereference and assignment of the argument in the multithreaded function to my_ID. 
 2) Create a memory leak by forgetting to free the block of memory within the multithreaded function. 
 
@@ -256,12 +244,12 @@ int main()
     }
 }
 ```
+
 ### Type Conversion
 
 *Contributed by Vince Wu*.
 
 Write a function u2f in C that takes in an unsigned and returns a float that has the same bit representation as the unsigned. Hint: use a union.
-
 
 #### Solution
 
@@ -301,24 +289,28 @@ Explain the difference between using conditional jumps and conditional moves in 
 
 Example 1:
 
-`f() {
+```
+f() {
     --Do some computation --
     if (x>y) {
         --Do some stuff and return--
     } else {
         --Do some other stuff and return--
     }
-}`
+}
+```
 
 Example 2:
 
-`f() {
+```
+f() {
     --Do some computation --
     for (int i = 0; i < length; i++){
         --Do some stuff--
     }
     return;
-}`
+}
+```
 
 #### Solution
 
@@ -351,27 +343,3 @@ int main() {
 #### Solution
 
 In C/C++ union, variables share the same memory position. 0x7fc00000 is 0111 1111 1100 0000 0000 0000 0000 0000 in binary, which is nan in IEEE floating point representation. 
-
-
----
-
-### Match C Equations With Assembly Code
-
-*Contributed by Ernest Cheng*.
-
-Your problem description. Remember to wrap in-line code in `ticks`!
-
-#### Solution
-
-g, b, e, a, d, f, c
-
-```
-__ x=(x<0)?-1:0                    (a) xorq %rdi %rdi
-__ x=x*3+5                         (b) leaq 5(%rdi, %rdi, 2)
-__ x=x*32                          (c) imulq %rdi %rdx
-__ x=0                             (d) movq $1 %rax
-__ x=1                             (e) shlq $5 %rdi
-__ x=x*5+3                         (f) leaq 3(%rdi, %rdi, 4)
-__ x=x*y                           (g) shrq $31 %rdi
-
-```
